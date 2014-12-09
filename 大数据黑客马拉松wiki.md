@@ -124,8 +124,8 @@ _示范场景：飞机和火车信息结合，提供实时优化路线推荐，�
 
 ###3. 天猫店铺交易记录公开数据
    **来源：**聚合数据<br>
-   **URL：** `trade_20141110.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141110.json.bz2
-2014/12/4 18:33:26	326.36 MB`<br>
+   **URL：** trade_20141110.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141110.json.bz2
+2014/12/4 18:33:26	326.36 MB<br>
 trade_20141111.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141111.json.bz2
 2014/12/4 18:37:20	4.39 GB<br>
 trade_20141112.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141112.json.bz2
