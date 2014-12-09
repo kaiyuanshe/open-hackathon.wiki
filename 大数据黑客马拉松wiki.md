@@ -120,9 +120,25 @@
 
 ###3. 天猫店铺交易记录公开数据
    **来源：**聚合数据<br>
-   **URL：**【coming soon】<br>
+   **URL：** trade_20141110.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141110.json.bz2
+2014/12/4 18:33:26	326.36 MB<br>
+trade_20141111.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141111.json.bz2
+2014/12/4 18:37:20	4.39 GB<br>
+trade_20141112.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141112.json.bz2
+2014/12/4 18:34:19	443 MB<br>
+trade_20141113.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141113.json.bz2
+2014/12/4 18:33:31	380.78 MB<br>
+trade_20141114.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141114.json.bz2
+2014/12/4 18:33:24	348.18 MB<br>
+trade_20141115.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141115.json.bz2
+2014/12/4 18:33:34	340.33 MB<br>
+trade_20141116.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141116.json.bz2
+2014/12/4 18:32:42	358.39 MB<br>
+trade_20141117.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141117.json.bz2
+2014/12/4 18:32:40	395.52 MB<br>
+<br>
    **时效：**历史数据 11/10-11/17<br>
-   **样本：** 【coming soon】<br>
+   **样本：** 【private】- will provide to Hackathon attendees.<br>
 
 
 ###4. 某城市出租汽车GPS历史信息 （仅供测试）
