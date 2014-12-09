@@ -6,6 +6,7 @@
 ### 1. 全国火车票务实时数据
    **来源：**聚合数据<br>
    **URL：**http://www.juhe.cn/docs/api/id/22<br>
+   **Key: ** [非公开] - 只提供给参赛选手.<br>
    **时效：**实时<br>
    **样本：**<br>
    `{`
@@ -88,6 +89,7 @@
 ###2. 全国飞机航班状态实时数据
    **来源：**聚合数据<br>
    **URL：**http://www.juhe.cn/docs/api/id/20<br>
+   **Key: ** [非公开] - 只提供给参赛选手<br>
    **时效：**实时<br>
    **样本：**
 `{`<br>
@@ -138,7 +140,7 @@ trade_20141117.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata
 2014/12/4 18:32:40	395.52 MB<br>
 <br>
    **时效：**历史数据 11/10-11/17<br>
-   **样本：** 【private】- will provide to Hackathon attendees.<br>
+   **样本：** 【非公开】- 只提供给参赛选手<br>
 
 
 ###4. 某城市出租汽车GPS历史信息 （仅供测试）
@@ -151,13 +153,15 @@ trade_20141117.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata
 
 ###5. 武汉市政府招投标和采购数据
    **来源：**武汉市政府<br>
-   **URL：**[coming soon]<br>
+   **URL：**http://www.wedz.gov.cn/publish/zkjjkfq/zwbd/zfcg/ptp_GroupList.html<br>
+   **parsed data：【只提供给参赛选手】<br>
    **时效：**历史数据<br>
-   **样本：**[coming soon]<br>
+   **样本：**[文本] - 需要parsing <br>
 
 ###6. 武汉环卫局空气质量定时发布数据
    **来源：**武汉市环境保护局<br>
    **URL：**http://www.whepb.gov.cn/airInfoView.jspx<br>
+   **parsed data: 【只提供给参赛选手】<br>
    **时效：**历史数据 1/1/2014 - 11/25/2014<br>
    **样本：**
      `【日期， 监测点位， 二氧化硫， 二氧化氮， 可吸入颗粒物， 一氧化碳， O₃(8h)， O₃(1h)， 细颗粒物， 空气质量指数， 首要污染物， 空气质量指数级别， 指数类别  】： {【2014年11月25日， 城 区， 9， 59， 56， 31， 10， 10， 108， 108， PM2.5， 三级， 轻度污染 】}`
