@@ -2,13 +2,14 @@
 
 1.在本地上通过下载一个storm或者是Jstorm，作为客户端链接到服务端Jstorm程序
   下载地址：[https://github.com/nathanmarz/storm/downloads](https://github.com/nathanmarz/storm/downloads)
-  建议选择最新版0.8.1
+  建议选择最新版
 
 2.编写简单的project，并导出为jar文件
 
   在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行eclipse直接使用
 
   打开之后，即可开始构建一个的例子，实际上这个例子就只是三个java class即可
+  
   注意事先把storm需要的jar库文件导入到peojects里面，上文介绍的下载下来的storm包里面就有该jar文件；
   
   三个java类代码，具体如下：
