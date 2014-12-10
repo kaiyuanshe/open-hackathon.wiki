@@ -1,4 +1,4 @@
-此文档主要介绍通过远程模式来使用Jstorm的一个实际小例子
+此文档主要介绍通过远程模式，来提交任务到服务端的Jstorm环境
 
 #1.获取storm/Jstorm clienter
   在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
