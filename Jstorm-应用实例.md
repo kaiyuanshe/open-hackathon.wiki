@@ -185,10 +185,12 @@ source /etc/profile
   通过storm的命令行，把任务提交到服务端的Jstom环境上去执行计算，命令如下：
 ```
 storm jar /root/storm.jar storm.Topology HelloWorld
-`/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
-`storm.Topology` 为该project执行入口的main class；
-`HelloWorld`   为提交任务的任务名称，可任意取名，但不可缺少；
 ```
+`/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
+
+`storm.Topology` 为该project执行入口的main class；
+
+`HelloWorld`   为提交任务的任务名称，可任意取名，但不可缺少；
 
 
 执行该命令之后，看到如下返回结果，即表明该任务成功提交到服务端
