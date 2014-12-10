@@ -9,7 +9,7 @@
   在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行eclipse直接使用
 
   打开之后，即可开始构建一个的例子，实际上这个例子只需要三个class即可，具体如下：
-
+```
     package storm.cookbook;
     import backtype.storm.Config;
     import backtype.storm.StormSubmitter;
@@ -54,6 +54,7 @@
             }
         }
     }
+```
 3.修改配置文件storm.yaml
 
 4.配置环境变量
