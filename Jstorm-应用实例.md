@@ -1,15 +1,12 @@
 此文档主要介绍通过远程模式来使用Jstorm的一个实际小例子
 
-#1.Get storm/Jstorm Clienter
+#1.获取storm/Jstorm clienter
   在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
 
   下载地址：[https://github.com/nathanmarz/storm/downloads](https://github.com/nathanmarz/storm/downloads)
   建议选择最新版
 
-#2.Create a Java Project
-  
-  编写简单的project，并导出为jar文件
-
+#2.创建一个项目并导出为jar文件
   在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行`eclipse`直接使用
   
   打开之后，即可开始构建一个的例子，实际上这个例子就只是三个java class即可
@@ -18,7 +15,7 @@
   
   三个java类代码，具体如下：
 
-
+  Topology.java 
 ```
     package storm;
     import backtype.storm.Config;
@@ -61,7 +58,7 @@
 ```
 
 
-
+Spout.java
 ```
 package storm;
 import backtype.storm.spout.SpoutOutputCollector;
@@ -123,7 +120,7 @@ public class Spout extends BaseRichSpout{
 ```
 
 
-
+Bolt.java
 ```
 package storm;
 import backtype.storm.task.OutputCollector;
@@ -163,8 +160,9 @@ public class Bolt extends BaseRichBolt {
     }
 }
 ```
+确认无误之后，通过eclipse编译并到处生成jar文件
 
-3.修改配置文件storm.yaml
+3.配置storm
 
   修改storm.yaml文件主要是确保调用jstorm服务端来执行计算，虽然代码当中已经指定了nimbus的变量值，但保险起见还是通过配置文件的指定来确保是通过远端的Jstorm服务来做计算，具体增加的配置信息如下：
 ```
@@ -178,8 +176,16 @@ storm.cluster.mode:  "distributed"          #指定cluster模式为“远程模�
 mkdir ~/.storm
 cp /data/storm-0.8.2/conf/storm.yaml ~/.storm/
 ```
-
-
-4.配置环境变量
-
-5.执行storm使用jar文件的命令
+  最后记得要把storm加入到系统的$PATH里面,并及时生效
+```
+echo "export PATH=/data/storm-0.8.2/bin:$" >> /etc/profile
+source /etc/profile
+```
+#5.执行storm命令提交任务
+  通过storm的命令行，把任务提交到服务端的Jstom环境上去执行计算，命令如下：
+```
+storm jar /root/storm.jar storm.Topology test
+```
+`/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
+`storm.Topology` 为该project执行入口的main class；
+`test`   为提交任务的任务名称，可任意取名，但不可缺少；
