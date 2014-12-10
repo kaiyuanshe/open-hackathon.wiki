@@ -1,6 +1,7 @@
 此文档主要介绍通过远程模式来使用Jstorm的一个实际小例子
 
-1.在本地上通过下载一个storm或者是Jstorm，作为客户端链接到服务端Jstorm程序
+#1.在本地上通过下载一个storm或者是Jstorm
+  作为客户端链接到服务端Jstorm程序
   下载地址：[https://github.com/nathanmarz/storm/downloads](https://github.com/nathanmarz/storm/downloads)
   建议选择最新版
 
