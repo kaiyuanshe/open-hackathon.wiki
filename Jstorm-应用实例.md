@@ -10,21 +10,15 @@
 
   打开之后，即可开始构建一个的例子，实际上这个例子只需要三个class即可，具体如下：
 ```
-    package storm.cookbook;
+    package storm;
     import backtype.storm.Config;
     import backtype.storm.StormSubmitter;
     import backtype.storm.generated.AlreadyAliveException;
     import backtype.storm.generated.InvalidTopologyException;
     import backtype.storm.topology.TopologyBuilder;
     import backtype.storm.utils.Utils;
-    /**
-     * Author: ashrith
-     * Date: 8/26/13
-     * Time: 12:03 PM
-     * Desc: setup the topology and submit it to either a local of remote Storm cluster depending on the arguments
-     *       passed to the main method.
-     */
-    public class HelloWorldTopology {
+
+    public class Topology {
         /*
          * main class in which to define the topology and a LocalCluster object (enables you to test and debug the
          * topology locally). In conjunction with the Config object, LocalCluster allows you to try out different
