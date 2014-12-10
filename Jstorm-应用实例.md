@@ -1,11 +1,13 @@
 此文档主要介绍通过远程模式来使用Jstorm的一个实际小例子
 
-#1.在本地上通过下载一个storm或者是Jstorm
-  作为客户端链接到服务端Jstorm程序
+#Get storm/Jstorm Clienter
+  在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
   下载地址：[https://github.com/nathanmarz/storm/downloads](https://github.com/nathanmarz/storm/downloads)
   建议选择最新版
 
-2.编写简单的project，并导出为jar文件
+#Create a Java Project
+  
+  编写简单的project，并导出为jar文件
 
   在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行eclipse直接使用
 
