@@ -69,9 +69,6 @@ import backtype.storm.tuple.Values;
 import java.util.Map;
 import java.util.Random;
 /**
- * Author: ashrith
- * Date: 8/21/13
- * Time: 8:33 PM
  * Desc: spout essentially emits a stream containing 1 of 2 sentences 'Other Random Word' or 'Hello World' based on
  *       random probability. It works by generating a random number upon construction and then generating subsequent
  *       random numbers to test against the original member variable's value. When it matches "Hello World" is emitted,
@@ -132,9 +129,6 @@ import backtype.storm.topology.base.BaseRichBolt;
 import backtype.storm.tuple.Tuple;
 import java.util.Map;
 /**
- * Author: ashrith
- * Date: 8/26/13
- * Time: 11:48 AM
  * Desc: This bolt will consume the produced Tuples from HelloWorldSpout and implement the required counting logic
  */
 public class Bolt extends BaseRichBolt {
