@@ -162,7 +162,7 @@ public class Bolt extends BaseRichBolt {
 ```
 确认无误之后，通过eclipse编译并到处生成jar文件
 
-3.配置storm
+#3.配置storm
 
   修改storm.yaml文件主要是确保调用jstorm服务端来执行计算，虽然代码当中已经指定了nimbus的变量值，但保险起见还是通过配置文件的指定来确保是通过远端的Jstorm服务来做计算，具体增加的配置信息如下：
 ```
@@ -181,11 +181,21 @@ cp /data/storm-0.8.2/conf/storm.yaml ~/.storm/
 echo "export PATH=/data/storm-0.8.2/bin:$" >> /etc/profile
 source /etc/profile
 ```
-#5.执行storm命令提交任务
+#4.执行storm命令提交任务
   通过storm的命令行，把任务提交到服务端的Jstom环境上去执行计算，命令如下：
 ```
 storm jar /root/storm.jar storm.Topology test
 ```
 `/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
 `storm.Topology` 为该project执行入口的main class；
-`test`   为提交任务的任务名称，可任意取名，但不可缺少；
+`HelloWorld`   为提交任务的任务名称，可任意取名，但不可缺少；
+
+执行该命令之后，看到如下返回结果，即表明该任务成功提交到服务端
+```
+0    [main] INFO  backtype.storm.StormSubmitter  - Jar not uploaded to master yet. Submitting jar...
+585  [main] INFO  backtype.storm.StormSubmitter  - Uploading topology jar storm1.jar to assigned location: /usr/local/jstorm/data/nimbus/inbox/stormjar-f25d486a-3c7e-4e56-80a8-bb4e9d67aa3f.jar
+1402 [main] INFO  backtype.storm.StormSubmitter  - Successfully uploaded topology jar to assigned location: /usr/local/jstorm/data/nimbus/inbox/stormjar-f25d486a-3c7e-4e56-80a8-bb4e9d67aa3f.jar
+1402 [main] INFO  backtype.storm.StormSubmitter  - Submitting topology Helloworld in distributed mode with conf {"nimbus.host":"139.219.4.61","topology.workers":3,"topology.debug":true,"nimbus.thrift.port":7627}
+2123 [main] INFO  backtype.storm.StormSubmitter  - Finished submitting topology: Helloworld
+
+```
