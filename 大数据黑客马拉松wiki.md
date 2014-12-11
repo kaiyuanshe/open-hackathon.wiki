@@ -159,7 +159,8 @@ _示范场景：汽车实时位置，密度可视化，监控_
 ###5. 武汉市政府招投标和采购数据
    **来源：**武汉市政府<br>
    **URL：**http://www.wedz.gov.cn/publish/zkjjkfq/zwbd/zfcg/ptp_GroupList.html<br>
-   **parsed data：【只提供给参赛选手】<br>
+   **parsed data：https://hackathon.blob.core.chinacloudapi.cn/alibabadata/zbgg.tar.gz    324.05 KB  <br>
+                  https://hackathon.blob.core.chinacloudapi.cn/alibabadata/cggg.tar.gz   558.34 KB <br>
    **时效：**历史数据<br>
    **样本：**[文本] - 需要parsing <br>
 
