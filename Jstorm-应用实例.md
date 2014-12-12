@@ -140,27 +140,47 @@ public class Bolt extends BaseRichBolt {
 
 
 #2.如何搭建
+搭建过程，参照[https://hadooptips.wordpress.com/2014/05/26/configuring-single-node-storm-cluster/](https://hadooptips.wordpress.com/2014/05/26/configuring-single-node-storm-cluster/)
+主要步骤介绍如下：
 
-
-
-#1.获取Jstorm
+#####获取Jstorm
   在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
   建议选择最新版0.9.6.2
   下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
-  
 
-#2.创建一个项目并导出为jar文件
-  在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行`eclipse`直接使用
-  
-  打开之后，即可开始构建一个的例子，实际上这个例子就只是三个java class即可
-  
-  注意事先把storm需要的jar库文件导入到peojects里面，上文介绍的下载下来的storm包里面就有该jar文件
-  
-  三个java类代码，具体如下：
+#####下载组件及配置环境变量
+命令行下载如下组件包：
+```
+$ sudo apt-get install git -y
+$ sudo apt-get install libtool -y
+$ sudo apt-get install automake -y
+$ sudo apt-get install uuid-dev
+$ sudo apt-get install g++ -y
+$ sudo apt-get install gcc-multilib -y
+$ sudo apt-get install openjdk-7-jdk
+```
+下载完成之后，修改/etc/profile文件末尾加入对应需要的环境变量
+```
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
+export JRE_HOME=${JAVA_HOME}/jre
+export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
+export PATH=${JAVA_HOME}/bin:$PATH
 
- 确认无误之后，通过eclipse编译并到处生成jar文件
+export ZOOKEEPER_HOME=/usr/share/zookeeper    #apt-get下载的zookeeper自动安装到/usr/share目录
 
-#3.配置storm
+export STORM_HOME=/usr/local/jstorm           #与后文介绍存放jstorm路径相对应
+export PATH=/usr/local/jstorm/bin:$PATH
+```
+
+#####下载配置zookeeper
+直接命令行下载即可`sudo apt-get -y install zookeeper`
+下载完成之后，zookeeper服务会自动起来；   
+实际上采用默认配置就可以，配置文件放在/etc/zookeeper/conf/zoo.cfg  
+   
+手动开启zookeeper服务的命令行为`/usr/share/zookeeper/bin/zkServer.sh start` 
+
+
+#####配置storm
 
   修改storm.yaml文件主要是确保调用jstorm服务端来执行计算，虽然代码当中已经指定了nimbus的变量值，但保险起见还是通过配置文件的指定来确保是通过远端的Jstorm服务来做计算，具体增加的配置信息如下：
 ```
