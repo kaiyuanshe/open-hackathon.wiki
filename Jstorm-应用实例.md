@@ -174,12 +174,11 @@ export PATH=/usr/local/jstorm/bin:$PATH
 
 #####下载配置zookeeper
 直接命令行下载即可`sudo apt-get -y install zookeeper`
-下载完成之后，zookeeper服务会自动起来；   
-实际上采用默认配置就可以，配置文件放在/etc/zookeeper/conf/zoo.cfg  
+下载完成之后，zookeeper服务会自动起来，采用默认配置就可以，配置文件放在/etc/zookeeper/conf/zoo.cfg  
    
 手动开启zookeeper服务的命令行为`/usr/share/zookeeper/bin/zkServer.sh start` 
 
-####下载配置ZeroMQ
+#####下载配置ZeroMQ
 下载地址:[http://download.zeromq.org/zeromq-2.1.7.tar.gz](http://download.zeromq.org/zeromq-2.1.7.tar.gz)
 下载下来之后，直接解压编译安装即可：
 ```
@@ -190,7 +189,7 @@ make
 sudo make install
 ```
 
-####下载安装jzmq
+#####下载安装jzmq
 通过git方式来下载：`git clone https://github.com/nathanmarz/jzmq.git`
 下载下来之后，再进行后续的步骤，命令行如下：
 ```
@@ -235,7 +234,8 @@ cd ../bin
 ```
 
 ####启动Jtorm服务
-启动jstorm服务实际上相互关联的有四个服务，按顺序启动如下：
+启动jstorm服务实际上相互关联的有四个服务，按顺序启动如下：   
+已经起起来的服务就不需要重复起，注意check下；
 ```
 zookeeper： 通过 /usr/share/zookeeper/bin/zkServer.sh start来启动服务
 nimbus:     通过 /usr/local/jstorm/bin/jstorm nimbus & 来启动
@@ -243,7 +243,8 @@ supervisor：通过 /usr/local/jstorm/bin/jstorm supervisor & 来启动
 jstorm.ui:  通过 /usr/local/tomcat/bin/startup.sh 启动tomcat服务来启动jstorm的UI
 ```
 启动服务都正常无误之后，访问该就stormUI的地址和端口来查看页面信息，截图如下：
-![jstorm UI](http://i.imgur.com/wYQV5w0.png?1)   
+![jstorm UI](http://i.imgur.com/wYQV5w0.png?1)
+看到正常信息之后，就可以如第一章节介绍“如何使用”的部分   
 
 
 
