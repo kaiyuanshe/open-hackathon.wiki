@@ -1,12 +1,13 @@
 此文档主要介绍配置和使用本地模式的single node cluster mode 的Jstrom环境来进大数据实时计算分析的测试
 
-分两个部分来介绍，“如何使用”和“如何搭建”，在我们现有的Hackathon平台里面已经搭建好了该环境的模板
-\\\  参赛人员或者用户可以直接使用即可；
+分两个部分来介绍，“如何使用”和“如何搭建”，在我们现有的Hackathon平台里面已经搭建好了该环境的模板,参赛人员或者用户可以直接使用即可；
 
 #1.如何使用
   使用jstorm来进行数据分析计算，实际上就直接通过jstorm的命令行来提交一个Topology任务即可
 
-提交这个任务需要事先准备好一个完整的正确的Jar文件，具体可以通过eclipse把一个项目导出生成该jar文件即可，这边提供一个仅供参考的一个小的project例子\\\该project主要包含三个class：`Topology.java`,`Spout.java`和`Bolt.java`，注意在测试手动编写该project的时候，注意提前导入整个project需要的lib库，该库文件存放在jstorm-0.9.6的包里面\\\本次测试环境是在/usr/local/jstorm/里面的`jstorm-client-0.9.6.2.jar`和`jstorm-client-extension-0.9.6.2.jar`两个文件，导入即可；
+提交这个任务需要事先准备好一个完整的正确的Jar文件，具体可以通过eclipse把一个项目导出生成该jar文件即可，这边提供一个仅供参考的一个小的project例子。  
+该project主要包含三个class：`Topology.java`,`Spout.java`和`Bolt.java`，注意在测试手动编写该project的时候，注意提前导入整个project需要的lib库，该库文件存放在jstorm-0.9.6的包里面。   
+本次测试环境是在/usr/local/jstorm/里面的`jstorm-client-0.9.6.2.jar`和`jstorm-client-extension-0.9.6.2.jar`两个文件导入即可；
 
   三个java类文件具体内容，如下：
 #####Topology.java 
@@ -112,10 +113,10 @@ public class Bolt extends BaseRichBolt {
  确认无误之后，通过eclipse或者Java命令行来进行编译并到处生成jar文件，然后就可以通过jstorm命令行来提交计算任务，该命令行如下：
 ```
   jstorm jar /root/jstorm-localhost.jar jstorm.Topology Test
-```
-`/root/storm.jar` 为上文提到的project导出生成的jar文件的绝对路径；
-\\`storm.Topology` 为该project执行入口的main class；
-\\`Test`   为提交任务的任务名称，可任意取名，但不可缺少；
+```   
+`/root/storm.jar` 为上文提到的project导出生成的jar文件的绝对路径；   
+`storm.Topology` 为该project执行入口的main class；   
+`Test`   为提交任务的任务名称，可任意取名，但不可缺少；
 
 执行该命令之后，看到如下返回结果，即表明该任务成功提交到服务端
 ```
@@ -125,14 +126,14 @@ public class Bolt extends BaseRichBolt {
 1402 [main] INFO  backtype.storm.StormSubmitter  - Submitting topology Helloworld in distributed mode with conf {"nimbus.host":"139.219.4.61","topology.workers":3,"topology.debug":true,"nimbus.thrift.port":7627}
 2123 [main] INFO  backtype.storm.StormSubmitter  - Finished submitting topology: Test
 ```
-若提交任务报错，请检查相关服务进程的状态信息主要是nimbus,supervisor,zookeeper,tomcat等；
+若提交任务报错，请检查相关服务进程的状态信息主要是nimbus,supervisor,zookeeper,tomcat等；   
 同时，访问Jstorm UI页面，查看该环境信息；
 
-\\\正常提交任务之后的信息，可以在jstorm UI页面上看到如下信息，截图如下：
-![jstorm UI](C:\Users\v-bih\Pictures\result.png)
-\\\可以看到刚刚提交的test的任务信息，点击如下图：
-![task info](C:\Users\v-bih\Pictures\result2.png)
-\\\还可以点击进入，查看任务数据信息，截图如下：
+正常提交任务之后的信息，可以在jstorm UI页面上看到如下信息，截图如下：   
+![jstorm UI](C:\Users\v-bih\Pictures\result.png)   
+可以看到刚刚提交的test的任务信息，点击如下图：
+![task info](C:\Users\v-bih\Pictures\result2.png)   
+还可以点击进入，查看任务数据信息，截图如下：
 ![task data infos](C:\Users\v-bih\Pictures\result3.png)
 
 
