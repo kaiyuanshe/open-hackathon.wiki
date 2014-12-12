@@ -219,7 +219,7 @@ mkdir ~/.jstorm
 cp /data/storm-0.8.2/conf/storm.yaml ~/.jstorm/
 ```
 
-####配置jstormUI
+#####配置jstormUI
 tomcat7下载地址：[http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz](http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz)   
 下载完成之后解压即可作为tomcat的主目录，然后next
 ```
@@ -233,7 +233,7 @@ cd ../bin
 ./startup.sh
 ```
 
-####启动Jtorm服务
+#####启动Jtorm服务
 启动jstorm服务实际上相互关联的有四个服务，按顺序启动如下：   
 已经起起来的服务就不需要重复起，注意check下；
 ```
