@@ -1,21 +1,14 @@
 此文档主要介绍配置和使用本地模式的single node cluster mode 的Jstrom环境来进大数据实时计算分析的测试
 
-#1.获取Jstorm
-  在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
-  建议选择最新版0.9.6.2
-  下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
-  
+分两个部分来介绍，“如何使用”和“如何搭建”，在我们现有的Hackathon平台里面已经搭建好了该环境的模板，参赛人员或者用户可以直接使用即可；
 
-#2.创建一个项目并导出为jar文件
-  在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行`eclipse`直接使用
-  
-  打开之后，即可开始构建一个的例子，实际上这个例子就只是三个java class即可
-  
-  注意事先把storm需要的jar库文件导入到peojects里面，上文介绍的下载下来的storm包里面就有该jar文件
-  
-  三个java类代码，具体如下：
+#1.如何使用
+  使用jstorm来进行数据分析计算，实际上就直接通过jstorm的命令行来提交一个Topology任务即可
 
-  Topology.java 
+  提交这个任务需要事先准备好一个完整的正确的Jar文件，具体可以通过eclipse把一个项目导出生成该jar文件即可，这边提供一个仅供参考的一个小的Java project例子，该project主要包含三个class：`Topology.java`,`Spout.java`和`Bolt.java`，注意再测试手动编写该project的时候，注意提前导入整个project需要的lib库，该库文件存放在jstorm-0.9.6的包里面，在本次提供的测试环境是在`/usr/local/jstorm/`里面的`jstorm-client-0.9.6.2.jar`和`jstorm-client-extension-0.9.6.2.jar`两个文件，导入即可；
+
+  三个java类文件具体内容，如下：
+ Topology.java 
 ```
     package storm;
     import backtype.storm.Config;
@@ -26,21 +19,7 @@
     import backtype.storm.utils.Utils;
 
     public class Topology {
-        /*
-         * main class in which to define the topology and a LocalCluster object (enables you to test and debug the
-         * topology locally). In conjunction with the Config object, LocalCluster allows you to try out different
-         * cluster configurations.
-         *
-         * Create a topology using 'TopologyBuilder' (which will tell storm how the nodes area arranged and how they
-         * exchange data)
-         * The spout and the bolts are connected using 'ShuffleGroupings'
-         *
-         * Create a 'Config' object containing the topology configuration, which is merged with the cluster configuration
-         * at runtime and sent to all nodes with the prepare method
-         *
-         * Create and run the topology using 'createTopology' and 'submitTopology'
-         */
-        public static void main(String[] args) throws AlreadyAliveException, InvalidTopologyException {
+               public static void main(String[] args) throws AlreadyAliveException, InvalidTopologyException {
             TopologyBuilder builder = new TopologyBuilder();
             builder.setSpout("randomHelloWorld", new Spout(), 10);
             builder.setBolt("HelloWorldBolt", new Bolt(), 1).shuffleGrouping("randomHelloWorld");
@@ -69,12 +48,7 @@ import backtype.storm.tuple.Fields;
 import backtype.storm.tuple.Values;
 import java.util.Map;
 import java.util.Random;
-/**
- * Desc: spout essentially emits a stream containing 1 of 2 sentences 'Other Random Word' or 'Hello World' based on
- *       random probability. It works by generating a random number upon construction and then generating subsequent
- *       random numbers to test against the original member variable's value. When it matches "Hello World" is emitted,
- *       during the remaining executions the other sentence is emitted.
- */
+
 public class Spout extends BaseRichSpout{
     private SpoutOutputCollector collector;
     private int referenceRandom;
@@ -83,29 +57,17 @@ public class Spout extends BaseRichSpout{
         final Random rand = new Random();
         referenceRandom = rand.nextInt(MAX_RANDOM);
     }
-    /*
-     * declareOutputFields() => you need to tell the Storm cluster which fields this Spout emits within the
-     *  declareOutputFields method.
-     */
+
     @Override
     public void declareOutputFields(OutputFieldsDeclarer declarer) {
         declarer.declare(new Fields("sentence"));
     }
-    /*
-     * open() => The first method called in any spout is 'open'
-     *           TopologyContext => contains all our topology data
-     *           SpoutOutputCollector => enables us to emit the data that will be processed by the bolts
-     *           conf => created in the topology definition
-     */
+
     @Override
     public void open(Map conf, TopologyContext topologyContext, SpoutOutputCollector collector) {
         this.collector = collector;
     }
-    /*
-     * nextTuple() => Storm cluster will repeatedly call the nextTuple method which will do all the work of the spout.
-     *  nextTuple() must release the control of the thread when there is no work to do so that the other methods have
-     *  a chance to be called.
-     */
+
     @Override
     public void nextTuple() {
         final Random rand = new Random();
@@ -129,21 +91,13 @@ import backtype.storm.topology.OutputFieldsDeclarer;
 import backtype.storm.topology.base.BaseRichBolt;
 import backtype.storm.tuple.Tuple;
 import java.util.Map;
-/**
- * Desc: This bolt will consume the produced Tuples from HelloWorldSpout and implement the required counting logic
- */
+
 public class Bolt extends BaseRichBolt {
-    private int myCount = 0;
-    /*
-     * prepare() => on create
-     */
+
     @Override
     public void prepare(Map map, TopologyContext topologyContext, OutputCollector outputCollector) {
     }
-    /*
-     * execute() => most important method in the bolt is execute(Tuple input), which is called once per tuple received
-     *  the bolt may emit several tuples for each tuple received
-     */
+
     @Override
     public void execute(Tuple tuple) {
         String test = tuple.getStringByField("sentence");
@@ -152,15 +106,46 @@ public class Bolt extends BaseRichBolt {
             System.out.println("Found a Hello World! My Count is now: " + Integer.toString(myCount));
         }
     }
-    /*
-     * declareOutputFields => This bolt emits nothing hence no body for declareOutputFields()
-     */
+
     @Override
     public void declareOutputFields(OutputFieldsDeclarer outputFieldsDeclarer) {
     }
 }
 ```
-确认无误之后，通过eclipse编译并到处生成jar文件
+
+
+
+
+```
+  storm jar /root/jstorm-localhost.jar jstorm.Topology Test
+```
+`/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
+
+`storm.Topology` 为该project执行入口的main class；
+
+`Test`   为提交任务的任务名称，可任意取名，但不可缺少；
+
+
+#2.如何搭建
+
+
+
+#1.获取Jstorm
+  在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
+  建议选择最新版0.9.6.2
+  下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
+  
+
+#2.创建一个项目并导出为jar文件
+  在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行`eclipse`直接使用
+  
+  打开之后，即可开始构建一个的例子，实际上这个例子就只是三个java class即可
+  
+  注意事先把storm需要的jar库文件导入到peojects里面，上文介绍的下载下来的storm包里面就有该jar文件
+  
+  三个java类代码，具体如下：
+
+ 确认无误之后，通过eclipse编译并到处生成jar文件
 
 #3.配置storm
 
@@ -183,14 +168,7 @@ source /etc/profile
 ```
 #4.执行storm命令提交任务
   通过storm的命令行，把任务提交到服务端的Jstom环境上去执行计算，命令如下：
-```
-storm jar /root/storm.jar storm.Topology HelloWorld
-```
-`/root/storm.jar` 为上文提到的project导出生成的jar文件路径；
 
-`storm.Topology` 为该project执行入口的main class；
-
-`HelloWorld`   为提交任务的任务名称，可任意取名，但不可缺少；
 
 
 执行该命令之后，看到如下返回结果，即表明该任务成功提交到服务端
