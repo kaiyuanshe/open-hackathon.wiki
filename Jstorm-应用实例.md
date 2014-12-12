@@ -1,10 +1,10 @@
-此文档主要介绍通过远程模式，来提交任务到服务端的Jstorm环境
+此文档主要介绍配置和使用本地模式的single node cluster mode 的Jstrom环境来进大数据实时计算分析的测试
 
-#1.获取storm/Jstorm clienter
+#1.获取Jstorm
   在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
-
-  下载地址：[https://github.com/nathanmarz/storm/downloads](https://github.com/nathanmarz/storm/downloads)
-  建议选择最新版
+  建议选择最新版0.9.6.2
+  下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
+  
 
 #2.创建一个项目并导出为jar文件
   在现有的“黑客松”活动平台环境当中提供的image里面，已经搭建好了eclipse的开发环境，通过执行`eclipse`直接使用
