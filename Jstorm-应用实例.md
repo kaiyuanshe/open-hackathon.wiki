@@ -5,10 +5,10 @@
 #1.如何使用
   使用jstorm来进行数据分析计算，实际上就直接通过jstorm的命令行来提交一个Topology任务即可
 
-提交这个任务需要事先准备好一个完整的正确的Jar文件，具体可以通过eclipse把一个项目导出生成该jar文件即可，这边提供一个仅供参考的一个小的Java project例子，该project主要包含三个class：`Topology.java`,`Spout.java`和`Bolt.java`，注意再测试手动编写该project的时候，注意提前导入整个project需要的lib库，该库文件存放在jstorm-0.9.6的包里面，本次测试环境是在/usr/local/jstorm/里面的`jstorm-client-0.9.6.2.jar`和`jstorm-client-extension-0.9.6.2.jar`两个文件，导入即可；
+提交这个任务需要事先准备好一个完整的正确的Jar文件，具体可以通过eclipse把一个项目导出生成该jar文件即可，这边提供一个仅供参考的一个小的project例子，该project主要包含三个class：`Topology.java`,`Spout.java`和`Bolt.java`，注意在测试手动编写该project的时候，注意提前导入整个project需要的lib库，该库文件存放在jstorm-0.9.6的包里面，本次测试环境是在/usr/local/jstorm/里面的`jstorm-client-0.9.6.2.jar`和`jstorm-client-extension-0.9.6.2.jar`两个文件，导入即可；
 
   三个java类文件具体内容，如下：
-###Topology.java 
+#####Topology.java 
 ```
     package storm;
     import backtype.storm.Config;
@@ -35,7 +35,7 @@
         }
     }
 ```
-###Spout.java
+#####Spout.java
 ```
 package storm;
 import backtype.storm.spout.SpoutOutputCollector;
@@ -78,7 +78,7 @@ public class Spout extends BaseRichSpout{
     }
 }
 ```
-####Bolt.java
+#####Bolt.java
 ```
 package storm;
 import backtype.storm.task.OutputCollector;
