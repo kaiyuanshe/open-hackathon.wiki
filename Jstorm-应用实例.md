@@ -179,28 +179,71 @@ export PATH=/usr/local/jstorm/bin:$PATH
    
 手动开启zookeeper服务的命令行为`/usr/share/zookeeper/bin/zkServer.sh start` 
 
-
-#####配置storm
-
-  修改storm.yaml文件主要是确保调用jstorm服务端来执行计算，虽然代码当中已经指定了nimbus的变量值，但保险起见还是通过配置文件的指定来确保是通过远端的Jstorm服务来做计算，具体增加的配置信息如下：
+####下载配置ZeroMQ
+下载地址:[http://download.zeromq.org/zeromq-2.1.7.tar.gz](http://download.zeromq.org/zeromq-2.1.7.tar.gz)
+下载下来之后，直接解压编译安装即可：
 ```
-nimbus.host:  "139.219.4.61"                #按实际情况指定服务端nimbus的ip
-nimbus.thrift.port:  "7627"                 #按实际情况指定服务端nimbus的链接端口
-storm.local.dir:  "/data/storm-0.8.2"       #按实际情况指定本地storm的绝对路径
-storm.cluster.mode:  "distributed"          #指定cluster模式为“远程模式”，区别于“本地模式”
+tar -zxvf zeromq-2.1.7.tar.gz
+cd zeromq-2.1.7
+./configure
+make
+sudo make install
+```
+
+####下载安装jzmq
+通过git方式来下载：`git clone https://github.com/nathanmarz/jzmq.git`
+下载下来之后，再进行后续的步骤，命令行如下：
+```
+cd jzmq
+sed -i ‘s/classdist_noinst.stamp/classnoinst.stamp/g’ ./src/Makefile.am 
+./autogen.sh 
+./configure
+make
+sudo make install
+```
+#####下载配置jstorm
+下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
+下载完解压之后，略作处理：   
+`cp -r jstorm-0.9.6.2 /usr/local/jstorm`   
+然后修改配置文件:`/usr/local/jstorm/conf/storm.yaml`注意以下相关内容的指定
+```
+nimbus.host: "localhost"                                 #按实际情况指定服务端nimbus的ip
+nimbus.thrift.port: 7627                                 #按实际情况指定服务端nimbus的链接端口
+ui.port: 8080                                            #指定JstormUI的wangye端口
+storm.local.dir: "/usr/local/jstorm/data"                #按实际情况指定本地storm的绝对路径
+java.library.path: "/usr/lib/jvm/java-7-openjdk-amd64"   #指定java的lib库
+storm.zookeeper.root: "/usr/share/zookeeper"             #指定zookeeper的主目录
 ```
   然后在用户的家目录下也拷贝一份,因为在某些默认的情况下是去用户家目录来检测storm的配置信息
 ```
-mkdir ~/.storm
-cp /data/storm-0.8.2/conf/storm.yaml ~/.storm/
+mkdir ~/.jstorm
+cp /data/storm-0.8.2/conf/storm.yaml ~/.jstorm/
 ```
-  最后记得要把storm加入到系统的$PATH里面,并及时生效
+
+####配置jstormUI
+tomcat7下载地址：[http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz](http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz)   
+下载完成之后解压即可作为tomcat的主目录，然后next
 ```
-echo "export PATH=/data/storm-0.8.2/bin:$" >> /etc/profile
-source /etc/profile
+tar -zxvf apache-tomcat-7.0.57.tar.gz -C /usr/local
+mv /usr/local/apache-tomcat-7.0.57 /usr/local/tomcat
+cd /usr/local/tomcat/webapps
+cp /usr/local/jstorm/jstorm-ui-0.9.3.war ./
+mv ROOT ROOT.old
+ln -s jstorm-ui-0.9.3 ROOT
+cd ../bin
+./startup.sh
 ```
-#4.执行storm命令提交任务
-  通过storm的命令行，把任务提交到服务端的Jstom环境上去执行计算，命令如下：
+
+####启动Jtorm服务
+启动jstorm服务实际上相互关联的有四个服务，按顺序启动如下：
+```
+zookeeper： 通过 /usr/share/zookeeper/bin/zkServer.sh start来启动服务
+nimbus:     通过 /usr/local/jstorm/bin/jstorm nimbus & 来启动
+supervisor：通过 /usr/local/jstorm/bin/jstorm supervisor & 来启动
+jstorm.ui:  通过 /usr/local/tomcat/bin/startup.sh 启动tomcat服务来启动jstorm的UI
+```
+启动服务都正常无误之后，访问该就stormUI的地址和端口来查看页面信息，截图如下：
+![jstorm UI](http://i.imgur.com/wYQV5w0.png?1)   
 
 
 
