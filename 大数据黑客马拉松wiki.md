@@ -6,7 +6,7 @@
 ### 1. 全国火车票务实时数据
    **来源：**聚合数据<br>
    **URL：**http://www.juhe.cn/docs/api/id/22<br>
-   **Key: ** [非公开] - 只提供给参赛选手.<br>
+   **Key: ** [非公开] - 只提供给参赛选手. 需要这个数据的参赛选手请发email至[zhshang@microsoft.com]索取<br>
    **时效：**实时<br>
    **样本：**<br>
 ```
@@ -91,7 +91,7 @@ _示范场景：火车票数据和目的地的结合，或者和地图数据的�
 ###2. 全国飞机航班状态实时数据
    **来源：**聚合数据<br>
    **URL：**http://www.juhe.cn/docs/api/id/20<br>
-   **Key: ** [非公开] - 只提供给参赛选手<br>
+   **Key: ** [非公开] - 只提供给参赛选手，如有需要的参赛选手请发送email至[zhshang@microsoft.com]索取<br>
    **时效：**实时<br>
    **样本：**
 `{`<br>
@@ -125,21 +125,21 @@ _示范场景：飞机和火车信息结合，提供实时优化路线推荐，�
 
 ###3. 天猫店铺交易记录公开数据
    **来源：**聚合数据<br>
-   **URL：** trade_20141110.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141110.json.bz2
+   **URL：** trade_20141110.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141110.json.bz2
 2014/12/4 18:33:26	326.36 MB<br>
-trade_20141111.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141111.json.bz2
+trade_20141111.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141111.json.bz2
 2014/12/4 18:37:20	4.39 GB<br>
-trade_20141112.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141112.json.bz2
+trade_20141112.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141112.json.bz2
 2014/12/4 18:34:19	443 MB<br>
-trade_20141113.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141113.json.bz2
+trade_20141113.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141113.json.bz2
 2014/12/4 18:33:31	380.78 MB<br>
-trade_20141114.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141114.json.bz2
+trade_20141114.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141114.json.bz2
 2014/12/4 18:33:24	348.18 MB<br>
-trade_20141115.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141115.json.bz2
+trade_20141115.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141115.json.bz2
 2014/12/4 18:33:34	340.33 MB<br>
-trade_20141116.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141116.json.bz2
+trade_20141116.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141116.json.bz2
 2014/12/4 18:32:42	358.39 MB<br>
-trade_20141117.json.bz2	https://ha*.blob.core.chinacloudapi.cn/alibabadata/trade_20141117.json.bz2
+trade_20141117.json.bz2	https://hackathon.blob.core.chinacloudapi.cn/alibabadata/trade_20141117.json.bz2
 2014/12/4 18:32:40	395.52 MB<br>
 <br>
    **时效：**历史数据 11/10-11/17<br>
@@ -170,7 +170,7 @@ _示范场景：实时招投标和采购聚类分析，应用于商业情报或�
 ###6. 武汉环卫局空气质量定时发布数据
    **来源：**武汉市环境保护局<br>
    **URL：**http://www.whepb.gov.cn/airInfoView.jspx<br>
-   **parsed data: 【只提供给参赛选手】<br>
+   **parsed data:  由于数据源网站有自动的反爬虫极值，所以很难拿到全的数据<br>
    **时效：**历史数据 1/1/2014 - 11/25/2014<br>
    **样本：**
      `【日期， 监测点位， 二氧化硫， 二氧化氮， 可吸入颗粒物， 一氧化碳， O₃(8h)， O₃(1h)， 细颗粒物， 空气质量指数， 首要污染物， 空气质量指数级别， 指数类别  】： {【2014年11月25日， 城 区， 9， 59， 56， 31， 10， 10， 108， 108， PM2.5， 三级， 轻度污染 】}`
