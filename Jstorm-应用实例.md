@@ -116,8 +116,8 @@ public class Bolt extends BaseRichBolt {
 ```
   jstorm jar /root/jstorm-localhost.jar jstorm.Topology Test
 ```   
-`/root/storm.jar` 为上文提到的project导出生成的jar文件的绝对路径；   
-`storm.Topology` 为该project执行入口的main class；   
+`/root/jstorm-localhost.jar` 为上文提到的project导出生成的jar文件的绝对路径；   
+`jstorm.Topology` 为该project执行入口的main class；   
 `Test`   为提交任务的任务名称，可任意取名，但不可缺少；
 
 执行该命令之后，看到如下返回结果，即表明该任务成功提交到服务端
@@ -145,7 +145,7 @@ public class Bolt extends BaseRichBolt {
 
 #####获取Jstorm
   在本地下载一个storm或者是Jstorm,作为客户端链接到服务端Jstorm程序
-  建议选择最新版0.9.6.2
+  建议选择最新版jStorm 0.9.6.2
   下载地址：[http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip](http://42.121.19.155/jstorm/jstorm-0.9.6.2.zip)
 
 #####下载组件及配置环境变量
