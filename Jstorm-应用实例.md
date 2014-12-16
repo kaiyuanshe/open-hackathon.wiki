@@ -14,30 +14,30 @@
   三个java类文件具体内容，如下：
 #####Topology.java 
 ```java
-    package storm;
-    import backtype.storm.Config;
-    import backtype.storm.StormSubmitter;
-    import backtype.storm.generated.AlreadyAliveException;
-    import backtype.storm.generated.InvalidTopologyException;
-    import backtype.storm.topology.TopologyBuilder;
-    import backtype.storm.utils.Utils;
+package storm;
+import backtype.storm.Config;
+import backtype.storm.StormSubmitter;
+import backtype.storm.generated.AlreadyAliveException;
+import backtype.storm.generated.InvalidTopologyException;
+import backtype.storm.topology.TopologyBuilder;
+import backtype.storm.utils.Utils;
 
-    public class Topology {
-               public static void main(String[] args) throws AlreadyAliveException, InvalidTopologyException {
-            TopologyBuilder builder = new TopologyBuilder();
-            builder.setSpout("randomHelloWorld", new Spout(), 10);
-            builder.setBolt("HelloWorldBolt", new Bolt(), 1).shuffleGrouping("randomHelloWorld");
-            Config conf = new Config();
-            conf.put(Config.NIMBUS_HOST, "localhost");   /*指定nimbus的host*/
-            conf.put(Config.NIMBUS_THRIFT_PORT, 7627);   /*指定nimbus的port*/
-            conf.setDebug(true);
-            if(args!=null && args.length > 0) {
-                conf.setNumWorkers(3);
-                StormSubmitter.submitTopology(args[0], conf, builder.createTopology());
-            } else {
-            }
-        }
-    }
+public class Topology {
+       public static void main(String[] args) throws AlreadyAliveException, InvalidTopologyException {
+       TopologyBuilder builder = new TopologyBuilder();
+       builder.setSpout("randomHelloWorld", new Spout(), 10);
+       builder.setBolt("HelloWorldBolt", new Bolt(), 1).shuffleGrouping("randomHelloWorld");
+       Config conf = new Config();
+       conf.put(Config.NIMBUS_HOST, "localhost");   /*指定nimbus的host*/
+       conf.put(Config.NIMBUS_THRIFT_PORT, 7627);   /*指定nimbus的port*/
+       conf.setDebug(true);
+       if(args!=null && args.length > 0) {
+            conf.setNumWorkers(3);
+            StormSubmitter.submitTopology(args[0], conf, builder.createTopology());
+       } else {
+       }
+   }
+}
 ```
 #####Spout.java
 ```java
