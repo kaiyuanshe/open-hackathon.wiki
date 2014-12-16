@@ -7,14 +7,54 @@
    **来源：**聚合数据<br>
    **数据源URL：**http://odata.juhe.cn/train/JeffersonServlet.cn/$metadata?key=e0b47155b2c3d9544934a82d58d55955<br>
    ***参数描述:***key为客户向聚合申请的key<br>
+   **数据源返回样本：**<br>
+```
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="1.0">
+<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="odata2_jpa2">
+<EntityType Name="Train">
+<Key>
+<PropertyRef Name="Id"/>
+</Key>
+<Property Name="Arrive_time" Type="Edm.String"/>
+<Property Name="Day_difference" Type="Edm.String"/>
+<Property Name="End_station_name" Type="Edm.String"/>
+<Property Name="From_station_name" Type="Edm.String"/>
+<Property Name="Gr_num" Type="Edm.String"/>
+<Property Name="Head" Type="Edm.String"/>
+<Property Name="Id" Type="Edm.Int32" Nullable="false"/>
+<Property Name="Lishi" Type="Edm.String"/>
+<Property Name="Qt_num" Type="Edm.String"/>
+<Property Name="RunDate" Type="Edm.String"/>
+<Property Name="Rw_num" Type="Edm.String"/>
+<Property Name="Rz_num" Type="Edm.String"/>
+<Property Name="Start_station_name" Type="Edm.String"/>
+<Property Name="Start_time" Type="Edm.String"/>
+<Property Name="Swz_num" Type="Edm.String"/>
+<Property Name="To_station_name" Type="Edm.String"/>
+<Property Name="Train_class_name" Type="Edm.String"/>
+<Property Name="Train_no" Type="Edm.String"/>
+<Property Name="Tz_num" Type="Edm.String"/>
+<Property Name="Wz_num" Type="Edm.String"/>
+<Property Name="Yw_num" Type="Edm.String"/>
+<Property Name="Yz_num" Type="Edm.String"/>
+<Property Name="Ze_num" Type="Edm.String"/>
+<Property Name="Zy_num" Type="Edm.String"/>
+</EntityType>
+<EntityContainer Name="odata2_jpa2Container" m:IsDefaultEntityContainer="true">
+<EntitySet Name="Trains" EntityType="odata2_jpa2.Train"/>
+</EntityContainer>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>
+```
    **余票查询URL：**http://odata.juhe.cn/train/yp?from=苏州北&to=北京南&date=2014-12-17&tt=G&key=e0b47155b2c3d9544934a82d58d55955<br>
    ***参数描述:***key为客户申请的key;from为出发站(注：必须为准确的站名，如苏州北，不能输入只输入苏州);to为到达站(注：同from);date为日期,tt为车类型(注：默认查询所有)<br>
    **Key: ** [非公开] - 只提供给参赛选手. 需要这个数据的参赛选手请发email至[zhshang@microsoft.com]索取<br>
    **时效：**实时<br>
-   **样本：**<br>
+   **余票查询返回样本：**<br>
 ```
-   {"d":{"results":[{"__metadata":{"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(387)","uri":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(387)","type":"odata2_jpa2.Train"},"Arrive_time":"12:42","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":387,"Lishi":"05:08","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:34","Swz_num":"21","To_station_name":"北京南","Train_class_name":"","Train_no":"G104","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"532","Zy_num":"129"},{"__metadata":{"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","uri":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","type":"odata2_jpa2.Train"},"Arrive_time":"13:33","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":388,"Lishi":"05:37","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:56","Swz_num":"9","To_station_name":"北京南","Train_class_name":"","Train_no":"G108","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"634","Zy_num":"5"}]}}
-  <br>
+   {"d":{"results":[{"__metadata":          {"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(387)","uri":"http://127.0.0.1:8080/train/JeffersonSe rvlet.cn/Trains(387)","type":"odata2_jpa2.Train"},"Arrive_time":"12:42","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":387,"Lishi":"05:08","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:34","Swz_num":"21","To_station_name":"北京南","Train_class_name":"","Train_no":"G104","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"532","Zy_num":"129"},{"__metadata":{"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","uri":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","type":"odata2_jpa2.Train"},"Arrive_time":"13:33","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":388,"Lishi":"05:37","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:56","Swz_num":"9","To_station_name":"北京南","Train_class_name":"","Train_no":"G108","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"634","Zy_num":"5"}]}}
 ```
 _示范场景：火车票数据和目的地的结合，或者和地图数据的结合，乃至动态推荐转车路线_
 
