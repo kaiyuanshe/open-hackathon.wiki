@@ -6,9 +6,9 @@
 ### 1. 全国火车票务实时数据
    **来源：**聚合数据<br>
    **数据源URL：**http://odata.juhe.cn/train/JeffersonServlet.cn/$metadata?key=e0b47155b2c3d9544934a82d58d55955<br>
-        ****参数描述:****key为客户向聚合申请的key<br>
+   ***参数描述:***key为客户向聚合申请的key<br>
    **余票查询URL：**http://odata.juhe.cn/train/yp?from=苏州北&to=北京南&date=2014-12-17&tt=G&key=e0b47155b2c3d9544934a82d58d55955<br>
-        ****参数描述:****key为客户申请的key;from为出发站(注：必须为准确的站名，如苏州北，不能输入只输入苏州);to为到达站(注：同from);date为日期,tt为车类型(注：默认查询所有)<br>
+   ***参数描述:***key为客户申请的key;from为出发站(注：必须为准确的站名，如苏州北，不能输入只输入苏州);to为到达站(注：同from);date为日期,tt为车类型(注：默认查询所有)<br>
    **Key: ** [非公开] - 只提供给参赛选手. 需要这个数据的参赛选手请发email至[zhshang@microsoft.com]索取<br>
    **时效：**实时<br>
    **样本：**<br>
