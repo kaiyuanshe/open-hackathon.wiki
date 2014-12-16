@@ -13,7 +13,7 @@
 
   三个java类文件具体内容，如下：
 #####Topology.java 
-```
+```java
     package storm;
     import backtype.storm.Config;
     import backtype.storm.StormSubmitter;
@@ -40,7 +40,7 @@
     }
 ```
 #####Spout.java
-```
+```java
 package storm;
 import backtype.storm.spout.SpoutOutputCollector;
 import backtype.storm.task.TopologyContext;
@@ -83,7 +83,7 @@ public class Spout extends BaseRichSpout{
 }
 ```
 #####Bolt.java
-```
+```java
 package storm;
 import backtype.storm.task.OutputCollector;
 import backtype.storm.task.TopologyContext;
