@@ -6,48 +6,6 @@
 ### 1. 全国火车票务实时数据
    **来源：**聚合数据<br>
    **数据源URL：**http://odata.juhe.cn/train/JeffersonServlet.cn/$metadata?key=e0b47155b2c3d9544934a82d58d55955<br>
-   ***参数描述:***key为客户向聚合申请的key<br>
-   **数据源返回样本：**<br>
-```
-<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
-<edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="1.0">
-<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="odata2_jpa2">
-<EntityType Name="Train">
-<Key>
-<PropertyRef Name="Id"/>
-</Key>
-<Property Name="Arrive_time" Type="Edm.String"/>
-<Property Name="Day_difference" Type="Edm.String"/>
-<Property Name="End_station_name" Type="Edm.String"/>
-<Property Name="From_station_name" Type="Edm.String"/>
-<Property Name="Gr_num" Type="Edm.String"/>
-<Property Name="Head" Type="Edm.String"/>
-<Property Name="Id" Type="Edm.Int32" Nullable="false"/>
-<Property Name="Lishi" Type="Edm.String"/>
-<Property Name="Qt_num" Type="Edm.String"/>
-<Property Name="RunDate" Type="Edm.String"/>
-<Property Name="Rw_num" Type="Edm.String"/>
-<Property Name="Rz_num" Type="Edm.String"/>
-<Property Name="Start_station_name" Type="Edm.String"/>
-<Property Name="Start_time" Type="Edm.String"/>
-<Property Name="Swz_num" Type="Edm.String"/>
-<Property Name="To_station_name" Type="Edm.String"/>
-<Property Name="Train_class_name" Type="Edm.String"/>
-<Property Name="Train_no" Type="Edm.String"/>
-<Property Name="Tz_num" Type="Edm.String"/>
-<Property Name="Wz_num" Type="Edm.String"/>
-<Property Name="Yw_num" Type="Edm.String"/>
-<Property Name="Yz_num" Type="Edm.String"/>
-<Property Name="Ze_num" Type="Edm.String"/>
-<Property Name="Zy_num" Type="Edm.String"/>
-</EntityType>
-<EntityContainer Name="odata2_jpa2Container" m:IsDefaultEntityContainer="true">
-<EntitySet Name="Trains" EntityType="odata2_jpa2.Train"/>
-</EntityContainer>
-</Schema>
-</edmx:DataServices>
-</edmx:Edmx>
-```
    **余票查询URL：**http://odata.juhe.cn/train/yp?from=苏州北&to=北京南&date=2014-12-17&tt=G&key=e0b47155b2c3d9544934a82d58d55955<br>
    ***参数描述:***key为客户申请的key;from为出发站(注：必须为准确的站名，如苏州北，不能输入只输入苏州);to为到达站(注：同from);date为日期,tt为车类型(注：默认查询所有)<br>
    **Key: ** [非公开] - 只提供给参赛选手. 需要这个数据的参赛选手请发email至[zhshang@microsoft.com]索取<br>
@@ -60,36 +18,22 @@ _示范场景：火车票数据和目的地的结合，或者和地图数据的�
 
 ###2. 全国飞机航班状态实时数据
    **来源：**聚合数据<br>
-   **URL：**http://www.juhe.cn/docs/api/id/20<br>
+   **数据源URL：**http://odata.juhe.cn/plane/JeffersonServlet.cn/$metadata?key=5594f94fe6c794861fd3204ea2eff915<br>
+   **城市列表查询URL：**http://odata.juhe.cn/plane/flight/cities?key=5594f94fe6c794861fd3204ea2eff915<br>   
+   **机场简介查询URL：**http://odata.juhe.cn/plane/flight/airports?key=5594f94fe6c794861fd3204ea2eff915<br>
+   **航班查询URL：**http://odata.juhe.cn/plane/flight/airNumber?name=TV9802&date=2014-12-  17&key=5594f94fe6c794861fd3204ea2eff915<br>
+   **航线查询URL：**http://odata.juhe.cn/plane/flight/airLine?start=%E6%97%A0%E9%94%A1&end=%E5%8C%97%E4%BA%AC&date=2014-12-17&key=5594f94fe6c794861fd3204ea2eff915<br>
+***参数描述:***key为客户向聚合申请的key,name为航班号,start:出发城市，end：到达城市,date：日期<br> 
    **Key: ** [非公开] - 只提供给参赛选手，如有需要的参赛选手请发送email至[zhshang@microsoft.com]索取<br>
    **时效：**实时<br>
-   **样本：**
-`{`<br>
- `"resultcode":"200",`<br>
- `"reason":"Successed!",`<br>
- `"result":[<br>`
-     `{`<br>
-      `"name":"3U8632",`<br>
-      `"complany":"川航",`<br>
-      `"AirModel":"null",`<br>
-      `"AirAge":"null",`<br>
-      `"start":"昆明",`<br>
-      `"end":"成都",`<br>
-      `"DepCode":"KMG",`<br>
-      `"ArrCode":"CTU",`<br>
-      `"status":"到达",`<br>
-      `"DepTime":"2012-12-27 13:15",`<br>
-      `"ArrTime":"2012-12-27 14:30",`<br>
-      `"Dexpected":"2012-12-27 13:15",`<br>
-      `"Aexpected":"2012-12-27 14:25",`<br>
-      `"Dactual":"2012-12-27 13:22",`<br>
-      `"Aactual":"2012-12-27 14:19",`<br>
-      `"food":"1",`<br>
-      `"OnTimeRate":"null",`<br>
-      `"FlyTime":"57"`<br>
-     `}`<br>
-   `]`<br>
-`}`<br>
+   **航班查询样本：**
+```
+{"d":{"results":[{"__metadata":{"id":"http://127.0.0.1:8080/plane/JeffersonServlet.cn/Planes(4)","uri":"http://127.0.0.1:8080/plane/JeffersonServlet.cn/Planes(4)","type":"odata2_jpa2.Plane"},"Aactual":"","Aexpected":"","AirAge":"","AirLineTel":"4008089188","AirVoyage":"","Airmodel":"","AllJingTing":"","ArrAirport":"贡嘎机场","ArrCode":"LXA","ArrCode4":"ZULS","ArrDelay":"","ArrPoint":"29.296075181823,90.9138842361918","ArrTel":"089196222","ArrTemperature":"","ArrTerminal":"","ArrTime":"2014-12-17 21:25","ArrTrafficState":"","ArrWeather":"","BoardingGate":"","Dactual":"","DepAirport":"虹桥机场","DepCode":"SHA","DepCode4":"ZSSS","DepDelay":"","DepPoint":"31.1968058067475,121.338294093862","DepTel":"02196990","DepTemperature":"","DepTerminal":"T2","DepTime":"2014-12-17 14:40","DepTrafficState":"","DepWeather":"","Dexpected":"","FlyTime":"405","InfoContent":"","LeaveTime":"405","OnFlight":"0,0,0,0","OnTimeRate":"90.00%","OnTimeRateHistory":"","VZdeptime":"","ZDInfoContent":"","ZJTable":"","BagClaim":"","Company":"TV","End":"拉萨","FlyDate":"2014-12-17","Food":"1","Id":4,"NowPoint":"0,0","Start":"上海虹桥","Status":"计划","Title":"TV9802"}]}}
+```
+   **航线查询样本：**
+```
+{"d":{"results":[{"__metadata":{"id":"http://127.0.0.1:8080/plane/JeffersonServlet.cn/City_citys(187)","uri":"http://127.0.0.1:8080/plane/JeffersonServlet.cn/City_citys(187)","type":"odata2_jpa2.City_city"},"Aactual":"","Aexpected":"","AirAge":"","AirLineTel":"400888666","AirVoyage":"","Airmodel":"","AllJingTing":"","ArrAirport":"首都机场","ArrCode":"PEK","ArrCode4":"ZBAA","ArrDelay":"","ArrPoint":"40.0768050970123,116.588355358","ArrTel":"01096158","ArrTemperature":"","ArrTerminal":"","ArrTime":"2014-12-17 06:25","ArrTrafficState":"","ArrWeather":"","BoardingGate":"","Dactual":"","DepAirport":"硕放机场","DepCode":"WUX","DepCode4":"ZSWX","DepDelay":"","DepPoint":"31.4958533394482,120.426617980897","DepTel":"051085322000","DepTemperature":"","DepTerminal":"","DepTime":"2014-12-17 04:30","DepTrafficState":"","DepWeather":"","Dexpected":"","FlyTime":"115","InfoContent":"","LeaveTime":"115","OnFlight":"0,0,0,0","OnTimeRate":"","OnTimeRateHistory":"","VZdeptime":"","ZDInfoContent":"","ZJTable":"","BagClaim":"","Company":"东海航空","End":"北京","FlyDate":"2014-12-17","Food":"0","Id":187,"NowPoint":"0,0","Start":"无锡","Status":"计划","Title":"DZ6218"}]}}
+```
 
 _示范场景：飞机和火车信息结合，提供实时优化路线推荐，或者全国实时航班可视化_
 
