@@ -150,7 +150,7 @@ public class Bolt extends BaseRichBolt {
 
 #####下载组件及配置环境变量
 命令行下载如下组件包：
-```
+```shell
 $ sudo apt-get install git -y
 $ sudo apt-get install libtool -y
 $ sudo apt-get install automake -y
@@ -160,7 +160,7 @@ $ sudo apt-get install gcc-multilib -y
 $ sudo apt-get install openjdk-7-jdk
 ```
 下载完成之后，修改/etc/profile文件末尾加入对应需要的环境变量
-```
+```shell
 export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib
@@ -205,7 +205,7 @@ sudo make install
 下载完解压之后，略作处理：   
 `cp -r jstorm-0.9.6.2 /usr/local/jstorm`   
 然后修改配置文件:`/usr/local/jstorm/conf/storm.yaml`注意以下相关内容的指定
-```
+```shell
 nimbus.host: "localhost"                                 #按实际情况指定服务端nimbus的ip
 nimbus.thrift.port: 7627                                 #按实际情况指定服务端nimbus的链接端口
 ui.port: 8080                                            #指定JstormUI的wangye端口
@@ -222,7 +222,7 @@ cp /data/storm-0.8.2/conf/storm.yaml ~/.jstorm/
 #####配置jstormUI
 tomcat7下载地址：[http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz](http://apache.claz.org/tomcat/tomcat-7/v7.0.57/bin/apache-tomcat-7.0.57.tar.gz)   
 下载完成之后解压即可作为tomcat的主目录，然后next
-```
+```shell
 tar -zxvf apache-tomcat-7.0.57.tar.gz -C /usr/local
 mv /usr/local/apache-tomcat-7.0.57 /usr/local/tomcat
 cd /usr/local/tomcat/webapps
