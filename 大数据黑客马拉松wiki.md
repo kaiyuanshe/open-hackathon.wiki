@@ -21,7 +21,7 @@ _示范场景：火车票数据和目的地的结合，或者和地图数据的�
    **数据源URL：**http://odata.juhe.cn/plane/JeffersonServlet.cn/$metadata?key=5594f94fe6c794861fd3204ea2eff915<br>
    **城市列表查询URL：**http://odata.juhe.cn/plane/flight/cities?key=5594f94fe6c794861fd3204ea2eff915<br>   
    **机场简介查询URL：**http://odata.juhe.cn/plane/flight/airports?key=5594f94fe6c794861fd3204ea2eff915<br>
-   **航班查询URL：**http://odata.juhe.cn/plane/flight/airNumber?name=TV9802&date=2014-12-  17&key=5594f94fe6c794861fd3204ea2eff915<br>
+   **航班查询URL：**http://odata.juhe.cn/plane/flight/airNumber?name=TV9802&date=2014-12-17&key=5594f94fe6c794861fd3204ea2eff915<br>
    **航线查询URL：**http://odata.juhe.cn/plane/flight/airLine?start=%E6%97%A0%E9%94%A1&end=%E5%8C%97%E4%BA%AC&date=2014-12-17&key=5594f94fe6c794861fd3204ea2eff915<br>
 ***参数描述:***key为客户向聚合申请的key,name为航班号,start:出发城市，end：到达城市,date：日期<br> 
    **Key: ** [非公开] - 只提供给参赛选手，如有需要的参赛选手请发送email至[zhshang@microsoft.com]索取<br>
