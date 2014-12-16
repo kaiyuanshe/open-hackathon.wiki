@@ -13,81 +13,8 @@
    **时效：**实时<br>
    **样本：**<br>
 ```
-   `{`<br>
-    `"reason": "查询成功",`<br>
-    `"result": [`<br>
-        `{`<br>
-            `"train_no": "D2287",	/*车次*/`<br>
-            `"start_station_name": "上海虹桥",		/*车次始发站*/`<br>
-            `"end_station_name": "深圳北",			/*车次终点站*/`<br>
-            `"from_station_name": "上海虹桥",		/*出发站*/`<br>
-            `"to_station_name": "温州南",		/*到达站*/`<br>
-            `"start_time": "06:25",		/*出发时间*/`<br>
-            `"arrive_time": "10:53",			/*到达时间*/`<br>
-            `"train_class_name": "动车",		/*车次类型*/`<br>
-            `"day_difference": "0",		/*历时天数*/`<br>
-            `"lishi": "04:28",			/*总历时时间*/`<br>
-            `"gr_num": "--",	/*高级软卧：-- 说明无该席位*/`<br>
-            `"qt_num": "--",	/*其他*/`<br>
-            `"rw_num": "--",	/*软卧*/`<br>
-            `"rz_num": "--",	/*软座*/`<br>
-            `"tz_num": "--",	/*特等座*/`<br>
-            `"wz_num": "无",	/*无座*/`<br>
-            `"yw_num": "--",	/*硬卧*/`<br>
-            `"yz_num": "--",	/*硬座*/`<br>
-            `"ze_num": "无",	/*二等座*/`<br>
-            `"zy_num": "无",	/*一等座*/`<br>
-            `"swz_num": "--"	/*商务座*/`<br>
-        `},`<br>
-        `{`<br>
-            `"train_no": "D3203",`<br>
-            `"start_station_name": "上海虹桥",`<br>
-            `"end_station_name": "厦门北",`<br>
-            `"from_station_name": "上海虹桥",`<br>
-            `"to_station_name": "温州南",`<br>
-            `"start_time": "06:30",`<br>
-            `"arrive_time": "11:09",`<br>
-            `"train_class_name": "动车",`<br>
-            `"day_difference": "0",`<br>
-            `"lishi": "04:39",`<br>
-            `"gr_num": "--",`<br>
-            `"qt_num": "--",`<br>
-            `"rw_num": "--",`<br>
-            `"rz_num": "--",`<br>
-            `"tz_num": "--",`<br>
-            `"wz_num": "无",`<br>
-            `"yw_num": "--",`<br>
-            `"yz_num": "--",`<br>
-            `"ze_num": "无",`<br>
-            `"zy_num": "无",`<br>
-            `"swz_num": "--"`<br>
-        `},`<br>
-        `{`<br>
-            `"train_no": "G7501",`<br>
-            `"start_station_name": "上海虹桥",`<br>
-            `"end_station_name": "苍南",`<br>
-            `"from_station_name": "上海虹桥",`<br>
-            `"to_station_name": "温州南",`<br>
-            `"start_time": "07:00",`<br>
-            `"arrive_time": "11:00",`<br>
-            `"train_class_name": "",`<br>
-            `"day_difference": "0",`<br>
-            `"lishi": "04:00",`<br>
-            `"gr_num": "--",`<br>
-            `"qt_num": "--",`<br>
-            `"rw_num": "--",`<br>
-            `"rz_num": "--",`<br>
-            `"tz_num": "--",`<br>
-            `"wz_num": "165",`<br>
-            `"yw_num": "--",`<br>
-            `"yz_num": "--",`<br>
-            `"ze_num": "无",`<br>
-            `"zy_num": "无",`<br>
-            `"swz_num": "15"`<br>
-        `}`<br>
-    `],`<br>
-    `"error_code": 0`<br>
-`}` <br>
+   {"d":{"results":[{"__metadata":{"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(387)","uri":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(387)","type":"odata2_jpa2.Train"},"Arrive_time":"12:42","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":387,"Lishi":"05:08","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:34","Swz_num":"21","To_station_name":"北京南","Train_class_name":"","Train_no":"G104","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"532","Zy_num":"129"},{"__metadata":{"id":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","uri":"http://127.0.0.1:8080/train/JeffersonServlet.cn/Trains(388)","type":"odata2_jpa2.Train"},"Arrive_time":"13:33","Day_difference":"0","End_station_name":"北京南","From_station_name":"苏州北","Gr_num":"--","Head":"G","Id":388,"Lishi":"05:37","Qt_num":"--","RunDate":"2014-12-17","Rw_num":"--","Rz_num":"--","Start_station_name":"上海虹桥","Start_time":"07:56","Swz_num":"9","To_station_name":"北京南","Train_class_name":"","Train_no":"G108","Tz_num":"--","Wz_num":"--","Yw_num":"--","Yz_num":"--","Ze_num":"634","Zy_num":"5"}]}}
+  <br>
 ```
 _示范场景：火车票数据和目的地的结合，或者和地图数据的结合，乃至动态推荐转车路线_
 
