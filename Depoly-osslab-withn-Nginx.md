@@ -1,0 +1,1 @@
+main refrence:[http://www.oschina.net/translate/serving-flask-with-nginx-on-ubuntu?cmp](http://www.oschina.net/translate/serving-flask-with-nginx-on-ubuntu?cmp)
