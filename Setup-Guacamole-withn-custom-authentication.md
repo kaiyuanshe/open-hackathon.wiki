@@ -20,9 +20,11 @@ it is better to separate them when install the two commponents !
 
 ##build custom authentication jar
 To build the project you need to check your java and maven environment withn commands like this:
-`java -version`
-`javac -version`
-`mvn -version`
+```
+java -version
+javac -version
+mvn -version
+```
 to check the results wheather the versions are matched
 
 
@@ -36,7 +38,7 @@ build the project withn these steps:
 cd guacamole-auth-hmac
 sudo mvn package
 ```
-After maven build project successfully you will find the `guacamole-auth-hmac-1.0-SNAPSHOT.jar` in the `target` folder, this jar file will provide the authentication service
+After project build successfully you will find the `guacamole-auth-hmac-1.0-SNAPSHOT.jar` in the `target` folder, this jar file will provide the authentication service
 
 ##config tomcat7
 
