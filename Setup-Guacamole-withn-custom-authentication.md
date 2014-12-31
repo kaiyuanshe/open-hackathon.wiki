@@ -8,11 +8,38 @@ After Ubuntu 14.04 LTS finished installation, you should install some components
 ```
 sudo apt-get update
 sudo apt-get install vim git maven openssh-server vnc4server
-sudo apt-get install guacamole libguac-client-ssh0 libguac-client-vnc0 libguac-dev libcairo-dev libvncserver0
+sudo apt-get install libguac-dev libcairo-dev libvncserver0
+sudo apt-get install guacamole libguac-client-ssh0 libguac-client-vnc0 
 sudo apt-get install tomcat7
 sudo apt-get install openjdk-7-jdk
 ```
 Note：    
 Never do `apt-get install guacamole-tomcat` !   
 Because it would make the connection between tomcat6 and guacd very frail !     
-it is better to separate them when install the two commponents!
+it is better to separate them when install the two commponents !
+
+##build custom authentication jar
+To build the project you need to check your java and maven environment withn commands like this:
+`java -version`
+`javac -version`
+`mvn -version`
+to check the results wheather the versions are matched
+
+
+Download the maven project sourece codes from github withn command:
+```
+git clone https://github.com/grncdr/guacamole-auth-hmac.git
+```
+
+build the project withn these steps:
+```
+cd guacamole-auth-hmac
+sudo mvn package
+```
+After maven build project successfully you will find the `guacamole-auth-hmac-1.0-SNAPSHOT.jar` in the `target` folder, this jar file will provide the authentication service
+
+##config tomcat7
+
+##config guacamole
+
+##Test withn an example
