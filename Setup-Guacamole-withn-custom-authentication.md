@@ -25,18 +25,29 @@ java -version
 javac -version
 mvn -version
 ```
-to check the results wheather the versions are matched
+Check the results wheather the versions are matched
 
 
-Download the maven project sourece codes from github withn command:
+Then download the maven project sourece codes from github withn command:
 ```
 git clone https://github.com/grncdr/guacamole-auth-hmac.git
 ```
-
 build the project withn these steps:
 ```
 cd guacamole-auth-hmac
 sudo mvn package
+```
+and wait until the results like this:
+```
+[INFO]
+[INFO] --- maven-jar-plugin:2.2:jar (default-jar) @ guacamole-auth-hmac ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 4.027s
+[INFO] Finished at: Wed Dec 31 16:50:28 CST 2014
+[INFO] Final Memory: 11M/154M
+[INFO] ------------------------------------------------------------------------
 ```
 After project build successfully you will find the `guacamole-auth-hmac-1.0-SNAPSHOT.jar` in the `target` folder, this jar file will provide the authentication service
 
