@@ -18,7 +18,7 @@ Never do `apt-get install guacamole-tomcat` !
 Because it would make the connection between tomcat6 and guacd very frail !     
 it is better to separate them when install the two commponents !
 
-##build custom authentication jar
+##build custom authentication project
 To build the project you need to check your java and maven environment withn commands like this:
 ```
 java -version
@@ -51,7 +51,20 @@ and wait until the results like this:
 ```
 After project build successfully you will find the `guacamole-auth-hmac-1.0-SNAPSHOT.jar` in the `target` folder, this jar file will provide the authentication service
 
-##config tomcat7
+##config guacamole
+Check the guacamole config file `/etc/guacamole.properties`, and edit the file like this:
+```shell
+# Hostname and port of guacamole proxy
+guacd-hostname: 42.159.29.99
+guacd-port:     4822
+
+lib-directory: /var/lib/guacamole
+auth-provider: com.stephensugden.guacamole.net.hmac.HmacAuthenticationProvider
+secret-key: secret
+timestamp-age-limit: 600000
+```
+
+
 
 ##config guacamole
 
