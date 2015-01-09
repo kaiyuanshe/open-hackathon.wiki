@@ -3,7 +3,7 @@ main refrence:[http://www.oschina.net/translate/serving-flask-with-nginx-on-ubun
 The main steps are as fllows:
 
 #Install component
-```
+```shell
 sudo add-apt-repository ppa:nginx/stable
 sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install build-essential python python-dev
@@ -27,9 +27,9 @@ becaue we will start the web from starting Nginx service laterly
 
 #config Nginx
 Remove the `default` file in the `/etc/nginx/sites-enabled/` folder,      
-then recreate a new file named 'osslab.conf' in the `/etc/nginx/conf.d` folder.     
+then recreate a new file named `osslab.conf` in the `/etc/nginx/conf.d` folder.     
 The osslab file may look like:
-```
+```shell
 server {
     listen 80 ;
     charset utf-8 ;
@@ -54,7 +54,7 @@ As the `osslab.conf` configed '_uwsgi_pass_' , we need to provide the .sock file
 And the .sock file was created after uwsgi service initialed.          
 So all we need is to provide a initial-config file that to init uwsgi service.          
 here is an example file ： `nginx_osslab_uwsgi.ini`
-```
+```shell
 [uwsgi]
 #application's base folder
 base = /opt/LABOSS/osslab/src
@@ -79,7 +79,7 @@ callable = app
 logto = /var/log/uwsgi/%n.log
 ```
 After created the _nginx_osslab_uwsgi.ini_ file we can init the uwsgi service use these commands:
-```
+```shell
 sudo mkdir /var/log/uwsgi
 cd /opt/OSSLAB/
 virtualenv venv
@@ -88,5 +88,56 @@ sudo pip install -r /opt/LABOSS/osslab/requirement.txt
 uwsgi --ini /opt/OSSLAB/demoapp_uwsgi.ini
 ```
 Then we can open IE to make a test , if problems happended please check the files `/var/log/uwsgi/error.log` and `/var/log/nginx/error.log`         
-If everything OK , we could setup a _uWSGI Emperor_ to hold the uwsgi processes
-#setup uWSGI Emperor
+If everything OK , we could setup a _demo-service_ to hold the uwsgi processes
+#setup linux demo service
+Create a service hanlder script in the `/etc/init.d/` folder ,named `uwsgi`.      
+The file should be like this:
+```shell
+#!/bin/sh
+
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+DESC="uwsgi daemon"
+NAME=uwsgi
+DAEMON=/usr/bin/uwsgi
+CONFIGFILE=/etc/opt/LABOSS/nginx_osslab_uwsgi.ini
+PIDFILE=/var/run/$NAME.pid
+SCRIPTNAME=/etc/init.d/$NAME
+ 
+set -e
+[ -x "$DAEMON" ] || exit 0
+ 
+do_start() {
+    $DAEMON --ini $CONFIGFILE || echo -n "uwsgi already running"
+}
+ 
+do_stop() {
+    $DAEMON --stop $PIDFILE || echo -n "uwsgi not running"
+    rm -f $PIDFILE
+    echo "$DAEMON STOPED."
+}
+ 
+do_status() {
+    ps aux|grep $DAEMON
+}
+ 
+case "$1" in
+ status)
+    echo -en "Status $NAME: \n"
+    do_status
+ ;;
+ start)
+    echo -en "Starting $NAME: \n"
+    do_start
+ ;;
+ stop)
+    echo -en "Stopping $NAME: \n"
+    do_stop
+ ;;
+ *)
+    echo "Usage: $SCRIPTNAME {start|stop}" >&2
+    exit 3
+ ;;
+esac
+ 
+exit 0
+```
