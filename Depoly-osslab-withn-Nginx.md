@@ -134,10 +134,16 @@ case "$1" in
     do_stop
  ;;
  *)
-    echo "Usage: $SCRIPTNAME {start|stop}" >&2
+    echo "Usage: $SCRIPTNAME {start|stop|status}" >&2
     exit 3
  ;;
 esac
  
 exit 0
+```
+Don't forget to give promissions (755) to this scpit
+Then you can run the uwsgi process like a linux operation service with these commands
+```
+/etc/init.d/uwsgi start|stop|status
+service uwsgi start|stop|status
 ```
