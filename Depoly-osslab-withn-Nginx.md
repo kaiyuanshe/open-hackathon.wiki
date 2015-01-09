@@ -40,8 +40,8 @@ server {
         proxy_set_header Upgrade $http_upgrade;
     }
 
-    location / { try_files $uri @yourapplication; }
-    location @yourapplication {
+    location / { try_files $uri @openHackathon; }
+    location @openHackathon {
         include uwsgi_params;
         uwsgi_pass 127.0.0.1:5000 ;
     }
@@ -141,7 +141,7 @@ esac
  
 exit 0
 ```
-Don't forget to give promissions (755) to this scpit
+Don't forget to give promissions (755) to this scpit              
 Then you can run the uwsgi process like a linux operation service with these commands
 ```
 /etc/init.d/uwsgi start|stop|status
