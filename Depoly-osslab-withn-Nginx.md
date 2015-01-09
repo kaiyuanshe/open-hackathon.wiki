@@ -67,7 +67,7 @@ home = /opt/LABOSS/venv
 pythonpath = /opt/LABOSS/osslab/src
 
 #socket file's location
-socket = /opt/LABOSS/%n.sock
+socket = 127.0.0.1:5000
 
 #permissions for the socket file
 chmod-socket    = 666
