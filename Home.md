@@ -1,1 +1,1 @@
-Welcome to the LABOSS wiki!
+Welcome to the Open Hackathon platform wiki!
