@@ -1,0 +1,88 @@
+Welcome to the LABOSS Restful API!
+# 1. User
+## 1. User Login
+`POST /api/user/login`
+
+**Example request**
+
+```json
+POST /api/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+    "Provider": "github/qq",
+    "access_token": "",
+    "client_id": "",
+    "openid": ""
+}
+```
+
+* Github doesn't need client id and openid, so you can set them none.
+
+**Response**
+
+```json
+Content-Type: application/json
+
+{
+    "id": 4,
+    "name": "",
+    "nickname": "",
+    "email": "",
+    "experiments": "",
+    "avatar_url": "",
+    "token": "",
+    "create_time": "",
+    "last_login_time": "",
+    "online": 1,
+}
+```
+Json Parameters:
+* "id"(int)
+* "online"(int)      : `0: offline, 1: online`
+* "experiments"(list): `[]`
+
+## User logout
+`DELETE /api/user/login`
+
+* **token required**
+
+# 2. Register
+## 1. List registers
+
+`GET /api/register/list`
+
+* **token required**
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "xxzheng", 
+        "email": "zhengxx@gmail.com",
+        "create_time": "2015-01-22 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 1, 
+        "hackathon_id": 1
+    },
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "ifhuang", 
+        "email": "ifhuang@gmail.com",
+        "create_time": "2015-01-23 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 3, 
+        "hackathon_id": 4
+    }
+```
+Json Parameters:
+* "id"(int)
+* "enabled"(int)     : `0: disabled, 1: enabled`
+* "hackathon_id"(int): `map to the relative hackathon's id`
