@@ -86,3 +86,24 @@ Json Parameters:
 * "id"(int)
 * "enabled"(int)     : `0: disabled, 1: enabled`
 * "hackathon_id"(int): `map to the relative hackathon's id`
+
+# 3. Bulletin
+
+`GET /api/bulletin`
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+    "id": 1,
+    "content": "",
+    "create_name": "2015-01-22 08:51:47",
+    "enabled": 1,
+}
+```
+Json Parameters:
+* "id"(int)
+* "enabled"(int): `0: disabled, 1: enabled`
+
