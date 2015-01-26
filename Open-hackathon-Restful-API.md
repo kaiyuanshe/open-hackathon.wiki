@@ -205,7 +205,7 @@ Json Parameters:
 * "hackathon_id"(int): `map to the relative hackathon's id`
 
 # 3. Bulletin
-**Get bulletin contents**
+## 3.1 Get bulletin contents
 
 `GET /api/bulletin`
 
@@ -225,3 +225,10 @@ Json Parameters:
 * "id"(int)
 * "enabled"(int): `0: disabled, 1: enabled`
 
+## 3.2 Issue announcement
+
+`POST /api/bulletin`
+
+```
+In development
+```
