@@ -111,7 +111,7 @@ Json Parameters:
             'url': 'http://localhost:8080/client.xhtml?id=c%2FDev', 
             'name': 'Dev'
         }
-    ]
+    ],
     "guacamole_status": true,
     "hackathon": "bigdata-realtime-analytics",
     "last_heart_beat_time": "2015-01-26 08:01:56",
