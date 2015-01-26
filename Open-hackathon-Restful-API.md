@@ -49,7 +49,7 @@ Json Parameters:
 
 ## 1.3 User experiment
 
-### 1.3.1 Get experiment###
+* **1.3.1 Get experiment**
 
 `GET /api/user/experiment`
 
@@ -85,7 +85,7 @@ Content-Type: application/json
 **Query Parameters:**
 * id(required): experiment id 
 
-**Post arguments**
+* **Post arguments**
 
 `POST /api/user/experiment`
 
@@ -130,7 +130,7 @@ Json Parameters:
     ]
 }
 ```
-**Delete experiment**
+* **Delete experiment**
 
 `DELETE /api/user/experiment`
 
@@ -144,7 +144,7 @@ Json Parameters:
 **Query parameters**
 * 'id': experiment id
 
-**Update experiment**
+* **Update experiment**
 
 `PUT /api/user/experiment`
 
