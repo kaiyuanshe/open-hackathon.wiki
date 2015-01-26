@@ -87,6 +87,42 @@ Json Parameters:
 * "enabled"(int)     : `0: disabled, 1: enabled`
 * "hackathon_id"(int): `map to the relative hackathon's id`
 
+## User experiment
+`GET /api/user/experiment`
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+    "create_time": "2015-01-26 04:13:33", 
+    "expr_id": 5, 
+    "guacamole_servers": [
+        {
+            "name": "Deploy", 
+            "url": "http://localhost:8080/client.xhtml?id=c%2FDeploy"
+        }, 
+        {
+            "name": "Dev", 
+            "url": "http://localhost:8080/client.xhtml?id=c%2FDev"
+        }
+    ], 
+    "guacamole_status": true, 
+    "hackathon": "bigdata-realtime-analytics", 
+    "last_heart_beat_time": "2015-01-26 04:13:33", 
+    "public_urls": [
+        {
+            "name": "website", 
+            "url": "http://localhost:10080"
+        }
+    ]
+}
+```
+**Query Parameters:**
+*id(required): experiment id 
+
+
 # 3. Bulletin
 
 `GET /api/bulletin`
