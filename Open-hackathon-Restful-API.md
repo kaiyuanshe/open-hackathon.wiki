@@ -104,12 +104,12 @@ Json Parameters:
     "expr_id": 10,
     "guacamole_servers": [
         {
-            'url': 'http://localhost:8080/client.xhtml?id=c%2FDeploy',
-            'name': 'Deploy'
+            "url": "http://localhost:8080/client.xhtml?id=c%2FDeploy",
+            "name": "Deploy"
         }, 
         {
-            'url': 'http://localhost:8080/client.xhtml?id=c%2FDev', 
-            'name': 'Dev'
+            "url": "http://localhost:8080/client.xhtml?id=c%2FDev", 
+            "name": "Dev"
         }
     ],
     "guacamole_status": true,
