@@ -1,6 +1,6 @@
 Welcome to the LABOSS Restful API!
 # 1. User
-## 1. User Login
+## 1.1 User Login
 `POST /api/user/login`
 
 **Example request**
@@ -42,12 +42,15 @@ Json Parameters:
 * "online"(int)      : `0: offline, 1: online`
 * "experiments"(list): `[]`
 
-## 2. User logout
+## 1.2 User logout
 `DELETE /api/user/login`
 
 * **token required**
 
-## 3. User experiment
+## 1.3 User experiment
+
+**Get experiment**
+
 `GET /api/user/experiment`
 
 **Response**
@@ -81,6 +84,8 @@ Content-Type: application/json
 ```
 **Query Parameters:**
 * id(required): experiment id 
+
+**Post arguments**
 
 `POST /api/user/experiment`
 
@@ -125,6 +130,7 @@ Json Parameters:
     ]
 }
 ```
+**Delete experiment**
 
 `DELETE /api/user/experiment`
 
@@ -137,6 +143,8 @@ Json Parameters:
 ```
 **Query parameters**
 * 'id': experiment id
+
+**Update experiment**
 
 `PUT /api/user/experiment`
 
@@ -155,7 +163,7 @@ Json Parameters:
 ```"OK"```
 
 # 2. Register
-## 1. List registers
+## 2.1 List registers
 
 `GET /api/register/list`
 
@@ -195,7 +203,7 @@ Json Parameters:
 * "hackathon_id"(int): `map to the relative hackathon's id`
 
 # 3. Bulletin
-
+**Get bulletin contents**
 `GET /api/bulletin`
 
 **Response**
