@@ -123,6 +123,17 @@ Json Parameters:
     ]
 }
 ```
+
+`DELETE /api/user/experiment`
+
+**Response**
+
+```
+"OK"
+```
+**Query parameters**
+* 'id': experiment id
+
 # 2. Register
 ## 1. List registers
 
