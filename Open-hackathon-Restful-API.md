@@ -82,6 +82,47 @@ Content-Type: application/json
 **Query Parameters:**
 * id(required): experiment id 
 
+`POST /api/user/experiment`
+
+**Example request**
+
+```json
+Content-Type: application/json
+{
+    "hackathon": "bigdata-realtime-analytics",
+    "cid": "ubuntu"
+}
+```
+Json Parameters:
+* "hackathon": hackathon's name
+* "cid": template's name
+
+**Response**
+
+```json
+{
+    "expr_id": 10,
+    "guacamole_servers": [
+        {
+            'url': 'http://localhost:8080/client.xhtml?id=c%2FDeploy',
+            'name': 'Deploy'
+        }, 
+        {
+            'url': 'http://localhost:8080/client.xhtml?id=c%2FDev', 
+            'name': 'Dev'
+        }
+    ]
+    "guacamole_status": true,
+    "hackathon": "bigdata-realtime-analytics",
+    "last_heart_beat_time": "2015-01-26 08:01:56",
+    "public_urls": [
+        {
+            'url': u'http://localhost:10080', 
+            'name': u'website'
+        }
+    ]
+}
+```
 # 2. Register
 ## 1. List registers
 
