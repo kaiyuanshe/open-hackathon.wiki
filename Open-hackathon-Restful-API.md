@@ -42,12 +42,12 @@ Json Parameters:
 * "online"(int)      : `0: offline, 1: online`
 * "experiments"(list): `[]`
 
-## User logout
+## 2. User logout
 `DELETE /api/user/login`
 
 * **token required**
 
-## User experiment
+## 3. User experiment
 `GET /api/user/experiment`
 
 **Response**
