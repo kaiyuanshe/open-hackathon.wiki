@@ -84,6 +84,8 @@ Content-Type: application/json
 
 `POST /api/user/experiment`
 
+* **token required**
+
 **Example request**
 
 ```json
@@ -126,6 +128,8 @@ Json Parameters:
 
 `DELETE /api/user/experiment`
 
+* **token required**
+
 **Response**
 
 ```
@@ -133,6 +137,22 @@ Json Parameters:
 ```
 **Query parameters**
 * 'id': experiment id
+
+`PUT /api/user/experiment`
+
+* **token required**
+
+**Request**
+```
+{
+    "id":""
+}
+```
+**Json parameters**
+* "id": experiment id
+
+**Response**
+```"OK"```
 
 # 2. Register
 ## 1. List registers
