@@ -160,7 +160,9 @@ Json Parameters:
 * "id": experiment id
 
 **Response**
-```"OK"```
+```
+"OK"
+```
 
 # 2. Register
 ## 2.1 List registers
