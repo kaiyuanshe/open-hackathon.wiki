@@ -206,6 +206,7 @@ Json Parameters:
 
 # 3. Bulletin
 **Get bulletin contents**
+
 `GET /api/bulletin`
 
 **Response**
