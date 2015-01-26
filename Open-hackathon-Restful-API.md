@@ -117,8 +117,8 @@ Json Parameters:
     "last_heart_beat_time": "2015-01-26 08:01:56",
     "public_urls": [
         {
-            'url': u'http://localhost:10080', 
-            'name': u'website'
+            "url": "http://localhost:10080", 
+            "name": "website"
         }
     ]
 }
