@@ -165,9 +165,11 @@ Json Parameters:
 ## 1.4 User hackathon
 ### 1.4.1 Get specified user hackahton
 
+`GET /api/user/hackathon`
+
 **Query parameter**
 
-*id: user id
+* id: user id
 
 **Response**
 
@@ -186,8 +188,6 @@ Json Parameters:
      }
 ]
 ```
-
-`GET /api/user/hackathon`
 
 # 2. Register
 ## 2.1 List registers
