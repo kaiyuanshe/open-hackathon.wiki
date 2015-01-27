@@ -162,6 +162,33 @@ Json Parameters:
 "OK"
 ```
 
+## 1.4 User hackathon
+### 1.4.1 Get specified user hackahton
+
+**Query parameter**
+
+*id: user id
+
+**Response**
+
+```json
+
+
+[
+    {
+       "status": "",
+       "name": "bigdata-realtime-analytics", 
+       "start_time": "", 
+       "create_time": "2015-01-26 06:45:11", 
+       "sponsor": 1, 
+       "id": 1, 
+       "end_time": ""
+     }
+]
+```
+
+`GET /api/user/hackathon`
+
 # 2. Register
 ## 2.1 List registers
 
