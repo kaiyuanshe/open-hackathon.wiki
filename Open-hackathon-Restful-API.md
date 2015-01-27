@@ -256,7 +256,11 @@ Content-Type: application/json
 ]
 ```
 
-## 4.2 Get specified hackathon
+## 4.2 Operation on specified hackathon
+
+### 4.2.1 Get specified hackathon
+
+`GET /api/hackathon`
 
 **Query parameter**
 
@@ -275,5 +279,37 @@ Content-Type: application/json
     "sponsor": 1, 
     "id": 1, 
     "end_time": ""
+}
+```
+
+### 4.2.2 post on specified hackathon
+
+`POST /api/hackathon`
+
+```json
+In development
+```
+
+## 4.3 Hackathon statistics
+
+### 4.3.1 Get hackathon statistics info
+
+`GET /api/hackathon/stat`
+
+**Query parameter**
+
+* id: hackathon id
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+    "offline": 0, 
+    "total": 1, 
+    "id": 1, 
+    "online": 1
 }
 ```
