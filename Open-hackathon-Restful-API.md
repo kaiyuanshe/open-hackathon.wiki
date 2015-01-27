@@ -232,3 +232,48 @@ Json Parameters:
 ```
 In development
 ```
+
+# 4. Hackathon
+## 4.1 Get hackathon list
+
+`GET /api/hackathon/list`
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "status": "", 
+        "name": "bigdata-realtime-analytics", 
+        "start_time": "", 
+        "create_time": "2015-01-26 06:45:11", 
+        "sponsor": 1, 
+        "id": 1, 
+        "end_time": ""
+     }
+]
+```
+
+## 4.2 Get specified hackathon
+
+**Query parameter**
+
+* id: hackathon id
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+    "status": "", 
+    "name": "bigdata-realtime-analytics", 
+    "start_time": "", 
+    "create_time": "2015-01-26 06:45:11", 
+    "sponsor": 1, 
+    "id": 1, 
+    "end_time": ""
+}
+```
