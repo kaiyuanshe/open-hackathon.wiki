@@ -11,9 +11,7 @@ Content-Type: application/json
 
 {
     "provider": "github/qq",
-    "access_token": "",
-    "client_id": "",
-    "openid": ""
+    "access_token": ""
 }
 ```
 
