@@ -10,7 +10,7 @@ POST /api/user/login HTTP/1.1
 Content-Type: application/json
 
 {
-    "Provider": "github/qq",
+    "provider": "github/qq",
     "access_token": "",
     "client_id": "",
     "openid": ""
