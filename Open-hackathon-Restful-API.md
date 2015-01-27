@@ -51,6 +51,10 @@ Json Parameters:
 
 `GET /api/user/experiment`
 
+**Query Parameters:**
+
+* id(required): experiment id 
+
 **Response**
 
 ```json
@@ -80,8 +84,6 @@ Content-Type: application/json
     ]
 }
 ```
-**Query Parameters:**
-* id(required): experiment id 
 
 ### **1.3.2 Post arguments**
 
@@ -132,6 +134,10 @@ Json Parameters:
 
 `DELETE /api/user/experiment`
 
+**Query parameters**
+
+* 'id': experiment id
+
 * **token required**
 
 **Response**
@@ -139,8 +145,6 @@ Json Parameters:
 ```
 "OK"
 ```
-**Query parameters**
-* 'id': experiment id
 
 ### **1.3.4 Update experiment**
 
@@ -201,6 +205,7 @@ Json Parameters:
 ```json
 HTTP/1.1 200 OK
 Content-Type: application/json
+[
     {
         "jstrom_api": "",
         "description": "", 
@@ -223,6 +228,7 @@ Content-Type: application/json
         "id": 3, 
         "hackathon_id": 4
     }
+]
 ```
 Json Parameters:
 * "id"(int)
