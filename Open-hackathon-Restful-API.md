@@ -344,3 +344,44 @@ Content-Type: application/json
     "online": 1
 }
 ```
+
+### 4.3.1 Get hackathon templates
+
+`GET /api/hackathon/template`
+
+**Response**
+
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "url": "",
+        "provider": "docker", 
+        "create_time": "",
+        "id": 1, "name": "ubuntu"
+    }, 
+    {
+        "url": "", 
+        "provider": "docker", 
+        "create_time": "", 
+        "id": 2, 
+        "name": "rails"
+    }, 
+    {
+        "url": "", 
+        "provider": "docker", 
+        "create_time": "", 
+        "id": 3, 
+        "name": "mean"
+    }, 
+    {
+        "url": "", 
+        "provider": "docker", 
+        "create_time": "", 
+        "id": 4,
+        "name": "python"
+    }
+]
+
+```
