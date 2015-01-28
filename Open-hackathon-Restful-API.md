@@ -71,7 +71,7 @@ Json Parameters:
 ]
 
 ```
-### **1.3.1 Get experiment**
+### **1.3.2 Get experiment**
 
 `GET /api/user/experiment`
 
@@ -111,7 +111,7 @@ Content-Type: application/json
 }
 ```
 
-### **1.3.2 Post arguments**
+### **1.3.3 Post arguments**
 
 `POST /api/user/experiment`
 
@@ -156,7 +156,7 @@ Json Parameters:
     ]
 }
 ```
-### **1.3.3 Delete experiment**
+### **1.3.4 Delete experiment**
 
 `DELETE /api/user/experiment`
 
@@ -172,7 +172,7 @@ Json Parameters:
 "OK"
 ```
 
-### **1.3.4 Update experiment**
+### **1.3.5 Update experiment**
 
 `PUT /api/user/experiment`
 
