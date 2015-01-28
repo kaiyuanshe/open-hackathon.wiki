@@ -51,6 +51,8 @@ Json Parameters:
 
 `GET /api/user/experiment`
 
+* **token required**
+
 **Query Parameters:**
 
 * id(required): experiment id 
@@ -134,11 +136,11 @@ Json Parameters:
 
 `DELETE /api/user/experiment`
 
+* **token required**
+
 **Query parameters**
 
 * 'id': experiment id
-
-* **token required**
 
 **Response**
 
@@ -170,6 +172,8 @@ Json Parameters:
 ### 1.4.1 Get specified user hackahton
 
 `GET /api/user/hackathon`
+
+* **token required**
 
 **Query parameter**
 
@@ -260,6 +264,8 @@ Json Parameters:
 
 `POST /api/bulletin`
 
+* **token required**
+
 ```
 In development
 ```
@@ -293,6 +299,8 @@ Content-Type: application/json
 
 `GET /api/hackathon`
 
+* **token required**
+
 **Query parameter**
 
 * id: hackathon id
@@ -316,6 +324,8 @@ Content-Type: application/json
 ### 4.2.2 post on specified hackathon
 
 `POST /api/hackathon`
+
+* **token required**
 
 ```json
 In development
