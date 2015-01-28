@@ -47,6 +47,30 @@ Json Parameters:
 
 ## 1.3 User experiment
 
+### **1.3.1 User experiment list**
+
+`GET /api/user/experiment/list`
+
+* **token required**
+
+* uid(required): user id
+
+**Response**
+
+```json
+[
+    {
+        "status": 2, 
+        "user_id": 1, 
+        "hackathon_id": 1, 
+        "last_heart_beat_time": 
+        "2015-01-28 07:59:04", 
+        "create_time": "2015-01-28 07:55:02", 
+        "id": 2
+    }
+]
+
+```
 ### **1.3.1 Get experiment**
 
 `GET /api/user/experiment`
