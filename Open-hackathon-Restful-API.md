@@ -177,7 +177,7 @@ Json Parameters:
 
 **Query parameter**
 
-* id: user id
+* uid: user id
 
 **Response**
 
@@ -303,7 +303,7 @@ Content-Type: application/json
 
 **Query parameter**
 
-* id: hackathon id
+* hid: hackathon id
 
 **Response**
 
@@ -339,7 +339,7 @@ In development
 
 **Query parameter**
 
-* id: hackathon id
+* hid: hackathon id
 
 **Response**
 
