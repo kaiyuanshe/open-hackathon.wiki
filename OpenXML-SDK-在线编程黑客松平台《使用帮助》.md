@@ -1,6 +1,9 @@
 本文档主要介绍OpenXML SDK 在线编程黑客松平台使用过程中，涉及到相关的地方做一些补充说明和介绍：
 
 # 视频教程
+1. [Open XML 开发速学指南](http://v.youku.com/v_show/id_XODk0OTg4ODcy.html)
+2. [使用 Open XML 工具集以及 Open XML SDK 接受修订记录](http://v.youku.com/v_show/id_XODk0OTk1NzM2.html)
+3. [使用 Open XML SDK 的标记扩展性和兼容性功能来处理文本](http://v.youku.com/v_show/id_XODk1MDA1ODY0.html)
 
 # 工作界面里面如何使用“剪贴板”？
   
