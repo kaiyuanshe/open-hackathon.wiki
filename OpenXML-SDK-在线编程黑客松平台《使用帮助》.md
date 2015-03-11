@@ -6,6 +6,7 @@
 3. [使用 Open XML SDK 的标记扩展性和兼容性功能来处理文本](http://v.youku.com/v_show/id_XODk1MDA1ODY0.html)
 4. [使用 Open XML SDK 以及 Open XML 扩展工具集通过 ASP.NET 应用将 DOCX 文档发布为 HTML 网页](http://v.youku.com/v_show/id_XOTA1ODYwODI0.html)
 5. [OOXML Tools for Chrome 工具扩展](http://v.youku.com/v_show/id_XOTA1NTg3NjUy.html)
+6. [SpreadsheetML 与 PresentationML 相关场景快速入门](http://v.youku.com/v_show/id_XOTA4Nzk2OTcy.html)
 
 # 工作界面里面如何使用“剪贴板”？
   
