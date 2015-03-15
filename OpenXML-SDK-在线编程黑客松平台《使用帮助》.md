@@ -8,6 +8,7 @@
 5. [OOXML Tools for Chrome 工具扩展](http://v.youku.com/v_show/id_XOTA1NTg3NjUy.html)
 6. [SpreadsheetML 与 PresentationML 相关场景快速入门](http://v.youku.com/v_show/id_XOTA4Nzk2OTcy.html)
 7. [Open XML SDK 生产力工具简介](http://v.youku.com/v_show/id_XOTEwMzIyMjcy.html)
+8. [Open XML Package Editor PowerTool 简介](http://v.youku.com/v_show/id_XOTEwOTQxNzEy.html)
 
 # 工作界面里面如何使用“剪贴板”？
   
