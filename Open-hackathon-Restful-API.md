@@ -419,3 +419,99 @@ Content-Type: application/json
 ]
 
 ```
+# 3.Admin-site
+##3.1 Registration managente
+###3.1.1 get Register List
+Request:      
+GET `/api/admin/register/list?hackathon_id=<value>`                     
+Response:      
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "xxzheng", 
+        "email": "zhengxx@gmail.com",
+        "create_time": "2015-01-22 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 1, 
+        "hackathon_id": 1
+    },
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "ifhuang", 
+        "email": "ifhuang@gmail.com",
+        "create_time": "2015-01-23 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 3, 
+        "hackathon_id": 4
+    }
+]
+```
+###3.1.2 Get one register info
+Request:      
+GET `/api/admin/register?id=<value>`                     
+Response:      
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "xxzheng", 
+        "email": "zhengxx@gmail.com",
+        "create_time": "2015-01-22 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 1, 
+        "hackathon_id": 1
+    }
+]
+```
+###3.1.3 create or update register
+Request:      
+POST `/api/admin/register`
+params:   
+```json
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "xxzheng", 
+        "email": "zhengxx@gmail.com",
+        "create_time": "2015-01-22 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "hackathon_id": 1
+    }
+```                     
+Response: 
+```json
+HTTP/1.1 200 OK
+Content-Type: application/json
+[
+    {
+        "jstrom_api": "",
+        "description": "", 
+        "enabled": 1,
+        "register_name": "xxzheng", 
+        "email": "zhengxx@gmail.com",
+        "create_time": "2015-01-22 08:51:47",
+        "jstrom_mgmt_portal": "", 
+        "id": 1, 
+        "hackathon_id": 1
+    }
+] 
+```
+###3.1.4 Delete one register
+Request:      
+DELETE `/api/admin/register?id=<value>`                     
+Response:      
+```json
+HTTP/1.1 200 OK
+```
