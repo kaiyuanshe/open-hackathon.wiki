@@ -477,6 +477,9 @@ Content-Type: application/json
 ###3.1.3 create or update register
 Request:      
 POST `/api/admin/register`
+@token required in request headers
+@hackathon_id requirded in request headers
+
 params:   
 ```json
     {
@@ -510,7 +513,9 @@ Content-Type: application/json
 ```
 ###3.1.4 Delete one register
 Request:      
-DELETE `/api/admin/register?id=<value>`                     
+DELETE `/api/admin/register?id=<value>`  
+@token required in request headers
+@hackathon_id requirded in request headers                   
 Response:      
 ```json
 HTTP/1.1 200 OK
