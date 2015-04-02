@@ -478,7 +478,7 @@ Content-Type: application/json
 Request:      
 POST `/api/admin/register`
 @token required in request headers        
-@hackathon_id requirded in request headers                
+@hackathon_id required in request headers                
 
 params:   
 ```json
@@ -515,7 +515,7 @@ Content-Type: application/json
 Request:      
 DELETE `/api/admin/register?id=<value>`  
 @token required in request headers        
-@hackathon_id requirded in request headers                          
+@hackathon_id required in request headers                          
 Response:      
 ```json
 HTTP/1.1 200 OK
