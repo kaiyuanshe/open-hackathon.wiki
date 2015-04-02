@@ -419,9 +419,9 @@ Content-Type: application/json
 ]
 
 ```
-# 3.Admin-site
-##3.1 Registration managente
-###3.1.1 get Register List
+# 5.Admin-site
+##5.1 Registration managente
+###5.1.1 get Register List
 Request:      
 GET `/api/admin/register/list?hackathon_id=<value>`                     
 Response:      
@@ -453,7 +453,7 @@ Content-Type: application/json
     }
 ]
 ```
-###3.1.2 Get one register info
+###5.1.2 Get one register info
 Request:      
 GET `/api/admin/register?id=<value>`                     
 Response:      
@@ -474,11 +474,11 @@ Content-Type: application/json
     }
 ]
 ```
-###3.1.3 create or update register
+###5.1.3 create or update register
 Request:      
 POST `/api/admin/register`
-@token required in request headers
-@hackathon_id requirded in request headers
+@token required in request headers        
+@hackathon_id requirded in request headers                
 
 params:   
 ```json
@@ -511,11 +511,11 @@ Content-Type: application/json
     }
 ] 
 ```
-###3.1.4 Delete one register
+###5.1.4 Delete one register
 Request:      
 DELETE `/api/admin/register?id=<value>`  
-@token required in request headers
-@hackathon_id requirded in request headers                   
+@token required in request headers        
+@hackathon_id requirded in request headers                          
 Response:      
 ```json
 HTTP/1.1 200 OK
