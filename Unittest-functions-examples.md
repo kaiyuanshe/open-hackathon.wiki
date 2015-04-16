@@ -2,7 +2,7 @@
   
 # mock独立方法            
   独立的方法，指的是不属于某个class，而是独立存放于某个python的模块文件里面。           
-  对立方法的mock，可以通过mock.patch的with语句来完成，举例如下：          
+  独立方法的mock，可以通过mock.patch的with语句来完成，举例如下：          
 
   为hackathon.user.login里面的GithubLogin().login()方法写单元测试           
   这种情况下，就需要对里面的get_remote方法进行mock        
@@ -52,5 +52,5 @@ with mock.patch('hackathon.user.login.get_remote') as get_remote_method:
   在为catch分支写单元测试的时候，需要mock某个函数并且让它抛出异常：
   这个可以像return_value那样，直接赋值某个Exception
 ```python
-    mock_methon.return_value = Exception
+    mock_methon.side_effect = Exception
 ```
