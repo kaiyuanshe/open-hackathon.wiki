@@ -65,4 +65,5 @@ with mock.patch('hackathon.user.login.get_remote') as get_remote_method:
   user_email = UserEmail(id=1, email='test@test.com', user_id=1)
   user = mock.MagicMock(id=1, emails=[user_email])
   ```
-  因为lambda表达式要求user_email必须是一个集合，而mock是不支持集合，因此更换成`mock.Magick()`
+  因为lambda表达式要求`user.emails`必须是一个集合     
+  而mock是不支持集合，因此更换成`mock.Magick()`
