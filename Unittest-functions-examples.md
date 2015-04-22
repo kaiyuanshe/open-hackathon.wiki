@@ -54,3 +54,15 @@ with mock.patch('hackathon.user.login.get_remote') as get_remote_method:
 ```python
     mock_methon.side_effect = Exception
 ```
+
+#Mock一个对象的属性
+  在某些时候，我们不仅需要mock某个对象的方法，有可能还需要mock该对象的某个属性     
+  这个时候，就需要对对象的属性进行mock。     
+  举例，在`register_mgr`的deal_with_user_and_register_when_login方法里面有个lambda表达式
+  `emails = map(lambda x: x.email, user.emails)`     
+  user是作为参数传进来，而这个时候，就需要对user的emails这个属性进行mock，具体实现方法如下：
+  ```
+  user_email = UserEmail(id=1, email='test@test.com', user_id=1)
+  user = mock.MagicMock(id=1, emails=[user_email])
+  ```
+  因为lambda表达式要求user_email必须是一个集合，而mock是不支持集合，因此更换成`mock.Magick()`
