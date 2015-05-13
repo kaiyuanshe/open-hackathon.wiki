@@ -1,4 +1,4 @@
-Welcome to the LABOSS Restful API!
+Welcome to the Open Hackathon Platform Restful API!
 # 1. User
 ## 1.1 User Login
 `POST /api/user/login`
@@ -10,12 +10,10 @@ POST /api/user/login HTTP/1.1
 Content-Type: application/json
 
 {
-    "provider": "github/qq",
+    "provider": "github",
     "access_token": ""
 }
 ```
-
-* Github doesn't need client id and openid, so you can set them none.
 
 **Response**
 
@@ -27,7 +25,6 @@ Content-Type: application/json
     "name": "",
     "nickname": "",
     "email": "",
-    "experiments": "",
     "avatar_url": "",
     "token": "",
     "create_time": "",
@@ -38,7 +35,6 @@ Content-Type: application/json
 Json Parameters:
 * "id"(int)
 * "online"(int)      : `0: offline, 1: online`
-* "experiments"(list): `[]`
 
 ## 1.2 User logout
 `DELETE /api/user/login`
