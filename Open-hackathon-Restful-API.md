@@ -12,7 +12,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
-* [User API list](#User)
+* [User API list](#User-API-list)
 
   * [/api/user/_<int:id_>](#/api/user/_<int:id_>)
   * [/api/user/login](#/api/user/login)
@@ -33,7 +33,7 @@ Welcome to the Open Hackathon Platform Restful API!
 
 # Getting Started
 
-#User
+# User API list
 ## 1.1 User Login
 `POST /api/user/login`
 
