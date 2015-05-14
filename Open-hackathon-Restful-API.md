@@ -1,4 +1,34 @@
 Welcome to the Open Hackathon Platform Restful API!
+
+* [Hackathon API list](#getting-started)
+
+  * [/api/hackathon](#/api/hackathon)
+  * [/api/hackathon/list](#/api/hackathon/list)
+  * [/api/hackathon/stat](#/api/hackathon/stat)
+  * [/api/user/hackathon](#/api/user/hackathon)
+  * [/api/user/hackathon/list](#/api/user/hackathon/list)
+  * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
+  * [/api/hackathon/checkname](#/api/hackathon/checkname)
+* [User API list](#User API list)
+
+  * [/api/user/_<int:id_>](#/api/user/_<int:id_>)
+  * [/api/user/login](#/api/user/login)
+  * [/api/admin/register](#/api/admin/register)
+  * [/api/admin/register/list](#/api/admin/register/list)
+  * [/api/admin/register/checkemail](#/api/admin/register/checkemail)
+* [Experiment API list](#Experiment API list)
+
+  * [/api/user/experiment](#/api/user/experiment)
+  * [/api/user/experiment/list](#/api/user/experiment/list)
+  * [/api/default/preallocate](#/api/default/preallocate)
+  * [/api/default/recycle](#/api/default/recycle)
+* [Template API list](#Template API list)
+
+  * [/api/hackathon/template](#/api/hackathon/template)
+  * [/api/template/list](#/api/template/list)
+
+
+
 # 1. User
 ## 1.1 User Login
 `POST /api/user/login`
@@ -290,7 +320,7 @@ Json Parameters:
 In development
 ```
 
-# 4. Hackathon
+#Hackathon
 ## 4.1 Get hackathon list
 
 `GET /api/hackathon/list`
