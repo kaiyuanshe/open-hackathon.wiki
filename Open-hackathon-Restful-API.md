@@ -9,17 +9,14 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
-* [User API list](#User
-*asdas
-*asdasd
-*
-)
+* [User API list](#User)
 
   * [/api/user/_<int:id_>](#/api/user/_<int:id_>)
   * [/api/user/login](#/api/user/login)
   * [/api/admin/register](#/api/admin/register)
   * [/api/admin/register/list](#/api/admin/register/list)
   * [/api/admin/register/checkemail](#/api/admin/register/checkemail)
+
 * [Experiment API list](#Experiment API list)
 
   * [/api/user/experiment](#/api/user/experiment)
