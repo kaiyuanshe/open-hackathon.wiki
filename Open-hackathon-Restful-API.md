@@ -53,9 +53,11 @@ POST Method:
 ```
 ### get hackathon list
 ``` api url :/api/hackathon/list ```
+
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
 | GET     | get hackathon list | user_id and status are optional in args |
+
 Reponse
 ```json 
 
