@@ -5,7 +5,7 @@ Welcome to the Open Hackathon Platform Restful API!
 * [Hackathon API list](#hackathon-api-list)
 
   * [/api/hackathon](#hackathon-operation)
-  * [/api/hackathon/list](#/api/hackathon/list)
+  * [/api/hackathon/list](#get-hackathon-list)
   * [/api/hackathon/stat](#/api/hackathon/stat)
   * [/api/user/hackathon](#/api/user/hackathon)
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
@@ -51,7 +51,15 @@ Put Method:
 POST Method:
 
 ```
+### get hackathon list
+``` api url :/api/hackathon/list ```
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get hackathon list | user_id and status are optional in args |
+Reponse
+```json 
 
+```
 
 # User API list
 ### User Operation
