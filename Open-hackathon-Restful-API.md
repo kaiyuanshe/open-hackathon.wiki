@@ -7,7 +7,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/hackathon](#hackathon-operation)
   * [/api/hackathon/list](#get-hackathon-list)
   * [/api/hackathon/stat](#get-hackathon-statics-user-info)
-  * [/api/user/hackathon](#/api/user/hackathon)
+  * [/api/user/hackathon](#User-Operation-on-Hackathon)
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
@@ -184,12 +184,13 @@ Reponse:
 ```
 
 ### User Operation on Hackathon
-``` api url : /api/user/hackathon ```               
+``` api url : /api/user/hackathon ```  
+             
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
-| GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name in headers |
-| POST    | user registe to a hackathon  | token and hackathon_name in headers|
-| GET     | user update himself registration info | token and hackathon_name both in headers|
+| GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name are both in headers |
+| POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
+| GET     | user update himself registration info | token and hackathon_name are both in headers|
 
 # User API list
 ### User Operation
