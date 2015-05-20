@@ -183,6 +183,13 @@ Reponse:
 }
 ```
 
+### User Operation on Hackathon
+``` api url : /api/user/hackathon ```               
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name in headers |
+| POST    | user registe to a hackathon  | token and hackathon_name in headers|
+| GET     | user update himself registration info | token and hackathon_name both in headers|
 
 # User API list
 ### User Operation
