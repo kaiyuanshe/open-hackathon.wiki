@@ -6,7 +6,7 @@ Welcome to the Open Hackathon Platform Restful API!
 
   * [/api/hackathon](#hackathon-operation)
   * [/api/hackathon/list](#get-hackathon-list)
-  * [/api/hackathon/stat](#/api/hackathon/stat)
+  * [/api/hackathon/stat](#get-hackathon-statics-user-info)
   * [/api/user/hackathon](#/api/user/hackathon)
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
@@ -57,7 +57,10 @@ POST Method:
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
 | GET     | get hackathon list | user_id and status are optional in args |
-
+function:       
+     if user_id in args ： return all hactahons      
+     if user_id not in args : to get all hackathons and  registration info           
+     status is a filter to get hackathos
 Reponse
 ```json 
 [{
@@ -163,6 +166,23 @@ Reponse
     "update_time": 1432028935000
 }]
 ```
+
+### get hackathon statics user info
+``` api url : /api/hackathon/stat ```
+
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get the real-time hackathon user info | hackathon_name in headers |
+Reponse:
+```json
+{
+    "hid": 9, 
+    "offline": 0, 
+    "online": 0, 
+    "total": 0
+}
+```
+
 
 # User API list
 ### User Operation
