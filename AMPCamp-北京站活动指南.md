@@ -1,7 +1,6 @@
 ## 购票
 
-AMPCamp北京站作为Apache RoadShow 2015活动的一部分，参与者需首先到[活动报名](http://www.huodongxing.com/event/9291887966700#event-details-ticket-div)页面购票。
-
+AMPCamp北京站是Apache RoadShow 2015大会的一部分，关于AMPCamp大数据金牌训练营，详情请看此[页面](http://www.kaiyuanshe.cn/index.php/component/content/article?id=86)。 若您到北京中科院现场参与，需首先到[活动报名](http://www.huodongxing.com/event/9291887966700#event-details-ticket-div)页面购票；**若无法到现场参加，我们也欢迎您通过远程登陆，体验开放黑客松上的Spark环境。** 
 ## 开放黑客松活动平台使用指南
 
 #### 首页
