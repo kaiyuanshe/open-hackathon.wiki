@@ -33,7 +33,12 @@ Welcome to the Open Hackathon Platform Restful API!
 
 <!-- toc stop -->
 
-# 调用说明
+# Instructions
+Open Hackathon API均为RESTFul API, 输入(post/put)和输出均为json格式。几点重要说明：
+
+1. Endpoint: http://hacking.kaiyuanshe.cn:15000/
+2. `token` header: 需要用户身份票据的接口，即要求用户已登录(比如登出或者报名),这类接口需要再Header里传入`token`,其值和有效期通过[登录接口](#/api/user/login)可以获取
+3. `hackathon_name`: 活动名称对于开放黑客松平台来说是很重要的一个参数，所以它获得了和`token`类似的待遇。凡事涉及某个hackathon的时候，比如查询某个hackathon的详情，比如报名某次hackathon，都需要在Header里传入`hackathon_name`, 其值可通过[hackathon列表查询接口](#/api/hackathon/list)获取。
 
 # Hackathon API list
 ### Hackathon operation
@@ -225,4 +230,3 @@ Response
     "online": 1
 }
 ```
-
