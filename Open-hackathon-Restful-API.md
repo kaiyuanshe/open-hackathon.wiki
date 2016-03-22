@@ -247,6 +247,34 @@ Response
 ### Query template by id
 
 ``` GET /api/template?id=<string:id>```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|ObjectId|query|Required|id of the template
+
+##### Response
+Parameter|Type|Description
+---|---|---
+creator|OjbectId|creator of the template
+provider|int|`0` for docker, `1` for Azure VM
+url|string|public url for downloading
+
+##### Response Sample
+```json
+{
+    "create_time": 1458634250243,
+    "creator": "56d7dfdaa4a852ee819d509e",
+    "description": "\u8749\u77e5\u4f01\u4e1a\u95e8\u6237\u7cfb\u7edf,\u4e13\u5411\u4f01\u4e1a\u8425\u9500\u4f7f\u7528\u7684\u4f01\u4e1a\u95e8\u6237\u7cfb\u7edf",
+    "id": "56f103bcd769d51028549c76",
+    "local_path": "/home/junbo/github/juniwang/open-hackathon/open-hackathon-server/src/hackathon/static/upload/template/20160322/chanzhi.js",
+    "name": "chanzhi",
+    "provider": 0,
+    "status": 0,
+    "update_time": 1458634250244,
+    "url": "http://localhost:15000/static/upload/template/20160322/chanzhi.js",
+    "virtual_environment_count": 1
+}
+```
 
 ### Search Template
 
