@@ -27,6 +27,9 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/template/list](#/api/template/list)
 * [Other API](#other-api)
   * [Health Check](#health-check)
+  * [Query Server Time](#query-server-time)
+* [Seek for Help](#seek-for-help) 
+
 
 <!-- toc stop -->
 
@@ -265,6 +268,17 @@ up|timespan|how long the OHP server keep running
         "status": "ok",
         "version": "1.0.8"
     }
+}
+```
+
+### Query Server Time
+
+```GET /api/currenttime``` 
+
+##### Response Sample:
+```json
+{
+    "currenttime": 1458634431592
 }
 ```
 
