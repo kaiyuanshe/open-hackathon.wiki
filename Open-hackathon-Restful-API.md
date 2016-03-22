@@ -22,9 +22,9 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/experiment/list](#/api/user/experiment/list)
   * [/api/default/preallocate](#/api/default/preallocate)
   * [/api/default/recycle](#/api/default/recycle)
-* [Template API list](#Template-API-list)
+* [Template API](#template-api)
   * [/api/hackathon/template](#/api/hackathon/template)
-  * [/api/template/list](#/api/template/list)
+  * [Search Template](#search-template)
 * [Other API](#other-api)
   * [Health Check](#health-check)
   * [Query Server Time](#query-server-time)
@@ -229,6 +229,58 @@ Response
     "nickname": "mshubian", 
     "online": 1
 }
+```
+
+# Template API
+
+### Search Template
+
+```GET /api/template/list```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+name|string|query|optional|sub string of template name
+description|string|query|optional|sub string of template description
+status|int|query|optional|status of template
+
+##### Item in Response list
+Parameter|Type|Description
+---|---|---
+creator|OjbectId|creator of the template
+provider|int|`0` for docker, `1` for Azure VM
+url|string|public url for downloading
+
+##### Response Sample
+```json
+[
+    {
+        "create_time": 1458634250243, 
+        "creator": "56d7dfdaa4a852ee819d509e", 
+        "description": "\u8749\u77e5\u4f01\u4e1a\u95e8\u6237\u7cfb\u7edf,\u4e13\u5411\u4f01\u4e1a\u8425\u9500\u4f7f\u7528\u7684\u4f01\u4e1a\u95e8\u6237\u7cfb\u7edf", 
+        "id": "56f103bcd769d51028549c76", 
+        "local_path": "/home/junbo/github/juniwang/open-hackathon/open-hackathon-server/src/hackathon/static/upload/template/20160322/chanzhi.js", 
+        "name": "chanzhi", 
+        "provider": 0, 
+        "status": 0, 
+        "update_time": 1458634250244, 
+        "url": "http://localhost:15000/static/upload/template/20160322/chanzhi.js", 
+        "virtual_environment_count": 1
+    }, 
+    {
+        "create_time": 1458634250243, 
+        "creator": "56d7dfdaa4a852ee819d509e", 
+        "description": "All in one docker-based template for AMPCamp6", 
+        "id": "56f103c2d769d51028549c77", 
+        "local_path": "/home/junbo/github/juniwang/open-hackathon/open-hackathon-server/src/hackathon/static/upload/template/20160322/AMPCamp6.js", 
+        "name": "AMPCamp6", 
+        "provider": 0, 
+        "status": 0, 
+        "update_time": 1458634250244, 
+        "url": "http://localhost:15000/static/upload/template/20160322/AMPCamp6.js", 
+        "virtual_environment_count": 1
+    }
+]
 ```
 
 # Other API
