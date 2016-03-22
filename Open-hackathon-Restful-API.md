@@ -4,7 +4,6 @@ Welcome to the Open Hackathon Platform Restful API!
 <!-- toc -->
 * [调用说明](#instructions)
 * [Hackathon API list](#hackathon-api-list)
-
   * [/api/hackathon](#hackathon-operation)
   * [/api/hackathon/list](#get-hackathon-list)
   * [/api/hackathon/stat](#get-hackathon-statics-user-info)
@@ -12,33 +11,31 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
-
 * [User API list](#user-api-list)
   * [/api/user/_<int:id_>](#user-operation)
   * [/api/user/login](#/api/user/login)
   * [/api/admin/register](#/api/admin/register)
   * [/api/admin/register/list](#/api/admin/register/list)
   * [/api/admin/register/checkemail](#/api/admin/register/checkemail)
-
 * [Experiment API list](#Experiment-API-list)
-
   * [/api/user/experiment](#/api/user/experiment)
   * [/api/user/experiment/list](#/api/user/experiment/list)
   * [/api/default/preallocate](#/api/default/preallocate)
   * [/api/default/recycle](#/api/default/recycle)
 * [Template API list](#Template-API-list)
-
   * [/api/hackathon/template](#/api/hackathon/template)
   * [/api/template/list](#/api/template/list)
+* [Other API](#other-api)
+  * [Health Check](#health-check)
 
 <!-- toc stop -->
 
 # Instructions
 Open Hackathon API均为RESTFul API, 输入(post/put)和输出均为json格式。几点重要说明：
 
-1. Endpoint: http://hacking.kaiyuanshe.cn:15000/
-2. `token` header: 需要用户身份票据的接口，即要求用户已登录(比如登出或者报名),这类接口需要再Header里传入`token`,其值和有效期通过[登录接口](#/api/user/login)可以获取
-3. `hackathon_name`: 活动名称对于开放黑客松平台来说是很重要的一个参数，所以它获得了和`token`类似的待遇。凡事涉及某个hackathon的时候，比如查询某个hackathon的详情，比如报名某次hackathon，都需要在Header里传入`hackathon_name`, 其值可通过[hackathon列表查询接口](#/api/hackathon/list)获取。
+1. Endpoint Base: http://hacking.kaiyuanshe.cn:15000/
+2. `token` header: 需要用户身份票据的接口，即要求用户已登录(比如登出或者报名),这类接口需要再Header里传入`token`,其值和有效期通过[登录接口](#/api/user/login)可以获取.如果接口(比如运行状态检查接口`/health`和活动批量查询接口`/api/hackathon/list`)不需要用户信息，那么无需传入`token`.
+3. `hackathon_name`: 活动名称对于开放黑客松平台来说是很重要的一个参数，所以它获得了和`token`类似的待遇。凡事涉及某个hackathon的时候，比如查询某个hackathon的详情，比如报名某次hackathon，都需要在Header里传入`hackathon_name`, 其值可通过[hackathon列表查询接口](#/api/hackathon/list)获取。同`token`类似，该字段非必需。
 
 # Hackathon API list
 ### Hackathon operation
@@ -230,3 +227,46 @@ Response
     "online": 1
 }
 ```
+
+# Other API
+
+### Health Check
+
+```GET /``` or ```GET /health```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+q|string|query|Optional|`all` or specific item such as `guacamole`.
+
+##### Response
+Parameter|Type|Description
+---|---|---
+status|string|`ok`,`warning`or`error`
+start_time|date|time the Open hackathon server started at
+report_time|date|time the report was generated
+up|timespan|how long the OHP server keep running
+
+##### Response Sample:
+```json
+{
+    "status": "ok",
+    "report_time": "2016-03-22 07:33:19.865507",
+    "guacamole": {
+        "status": "ok"
+    },
+    "start_time": "2016-03-15 07:03:20.960192",
+    "storage": {
+        "status": "ok",
+        "description": "You can use Azure resources now."
+    },
+    "up": "7 days 0 hours 29 minutes",
+    "mysql": {
+        "status": "ok",
+        "version": "1.0.8"
+    }
+}
+```
+
+# Seek for help
+Any question, please log issue on [Issue Tracker](https://github.com/msopentechcn/open-hackathon/issues) or [Contact Us](mailto:msopentechdevsh@microsoft.com)
