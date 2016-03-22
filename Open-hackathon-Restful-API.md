@@ -23,7 +23,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/default/preallocate](#/api/default/preallocate)
   * [/api/default/recycle](#/api/default/recycle)
 * [Template API](#template-api)
-  * [/api/hackathon/template](#/api/hackathon/template)
+  * [Query template by id](#query-template-by-id)
   * [Search Template](#search-template)
 * [Other API](#other-api)
   * [Health Check](#health-check)
@@ -39,6 +39,17 @@ Open Hackathon API均为RESTFul API, 输入(post/put)和输出均为json格式�
 1. Endpoint Base: http://hacking.kaiyuanshe.cn:15000/
 2. `token` header: 需要用户身份票据的接口，即要求用户已登录(比如登出或者报名),这类接口需要再Header里传入`token`,其值和有效期通过[登录接口](#/api/user/login)可以获取.如果接口(比如运行状态检查接口`/health`和活动批量查询接口`/api/hackathon/list`)不需要用户信息，那么无需传入`token`.
 3. `hackathon_name`: 活动名称对于开放黑客松平台来说是很重要的一个参数，所以它获得了和`token`类似的待遇。凡事涉及某个hackathon的时候，比如查询某个hackathon的详情，比如报名某次hackathon，都需要在Header里传入`hackathon_name`, 其值可通过[hackathon列表查询接口](#/api/hackathon/list)获取。同`token`类似，该字段非必需。
+4. 服务器只会返回HTTP code 200。即使出错，不管是服务器错误(比如500异常)或者客户端错误(404,401等)，返回的HTTP状态码依然是200，但同时会在HTTP body里面，以JSON格式返回真实状态码，比如：
+```json
+{
+    "error": {
+        "message": "hackathon name invalid",
+        "code": 400,
+        "friendly_message": "The browser (or proxy) sent a request that this server could not understand."
+    }
+}
+```
+5. 接口持续更新中，文档可能失去同步，请以实际返回为准，有问题可以查看[源代码](https://github.com/msopentechcn/open-hackathon)或者[寻求帮助](#seek-for-help).
 
 # Hackathon API list
 ### Hackathon operation
@@ -232,6 +243,10 @@ Response
 ```
 
 # Template API
+
+### Query template by id
+
+``` GET /api/template?id=<string:id>```
 
 ### Search Template
 
