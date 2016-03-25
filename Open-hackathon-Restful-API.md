@@ -31,6 +31,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [Update a registered user of a hackathon](#update-a-registered-user-of-a-hackathon)
   * [Delete an registered user from a hackathon](#delete-an-registered-user-from-a-hackathon)
 * [Experiment API list](#Experiment-API-list)
+  * [Query experiment by id](#query-experiment-by-id) 
   * [/api/user/experiment](#/api/user/experiment)
   * [/api/user/experiment/list](#/api/user/experiment/list)
   * [/api/default/preallocate](#/api/default/preallocate)
@@ -719,6 +720,51 @@ id|string|query|Yes|object_id of user_hackathon
 {
     "code": 200, 
     "message": ""
+}
+```
+
+# Experiment API
+
+### Query experiment by id
+
+``` GET /api/user/experiment?id=<string:id>```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|ObjectId|query|Required|id of the experiment
+
+##### Response
+Parameter|Type|Description
+---|---|---
+expr_id|OjbectId|unique id of the experiment
+hackathon|ObjectId|unique id of the related hackathon
+hackathon_name|string|name of the related hackathon
+status|int|0-init, 1-staring,2-running,others-error state
+public_urls|list|list of url that are public accessible
+remote_servers|list|list of remote servers for guacamole
+
+##### Response Sample
+```json
+{
+    "create_time": "2016-03-25 02:59:22.170000", 
+    "expr_id": "56f4a98ad769d514212dda36", 
+    "hackathon": "56f3c6bfd769d52276b48cf2", 
+    "hackathon_name": "test324", 
+    "last_heart_beat_time": "None", 
+    "public_urls": [
+        {
+            "name": "port", 
+            "url": "http://cloudweek02.chinacloudapp.cn:10095/"
+        }
+    ], 
+    "remote_servers": [
+        {
+            "guacamole_host": "http://localhost:8080", 
+            "name": "411-chanzhi-f3z06joo", 
+            "url": "http://localhost:8080/guacamole/#/client/c/411-chanzhi-f3z06joo?name=411-chanzhi-f3z06joo"
+        }
+    ], 
+    "status": 2
 }
 ```
 
