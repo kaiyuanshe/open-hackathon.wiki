@@ -245,7 +245,6 @@ hackathon_name|string|header|Yes|hackathon_name
         "like": true, 
         "remarks": "creator", 
         "role": 1, 
-        "role_type": 1, 
         "status": 3, 
         "update_time": 1458095525141, 
         "user": "56e677a8b5f5e70ad5aabdf1", 
