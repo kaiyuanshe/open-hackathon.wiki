@@ -16,6 +16,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [Update an admin of a hackathon](#update-an-admin-of-a-hackathon)
   * [Delete an admin of a hackathon](#delete-an-admin-of-a-hackathon)
   * [/api/admin/hackathon](#admin-operation-on-hackathon)
+  * [/api/admin/hackathon/config](#admin-operation-on-configurations-of-a-hackathon)
   * [Create an organizer to a hackathon](#create-an-organizer-to-a-hackathon)
   * [Update an organizer of a hackathon](#update-an-organizer-of-a-hackathon)
   * [Delete an organizer of a hackathon](#delete-an-organizer-of-a-hackathon)
@@ -321,9 +322,9 @@ id|string|query|Yes|object_id of user_hackathon
 ##### Request
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
-| GET     | get details of a hackathon  | hackathon_name in headers |
-| POST    | create a new hackathon  | token in headers, json data(hackathon information) in body |
-| PUT     | update details of a hackathon | token and hackathon_name both in headers, json data(hackathon information) in body |
+| GET     | get details of a hackathon  | hackathon_name in header |
+| POST    | create a new hackathon  | token in header, json data(hackathon information) in body scope |
+| PUT     | update details of a hackathon | token and hackathon_name both in header, json data(hackathon information) in body scope|
 
 ##### Response Sample
 ``` GET /api/admin/hackathon```
@@ -380,6 +381,45 @@ id|string|query|Yes|object_id of user_hackathon
     "message": ""
 }
 ```
+
+
+### Admin operation on configurations of a hackathon
+``` api url: /api/admin/hackathon/config ```
+
+##### Request
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get all configurations of a hackathon  | hackathon_name in header |
+| POST    | update part of configurations of a hackathon | token hackathon_name both in header, json dict (property names and their new values) in body |
+| PUT     | update part of configurations of a hackathon | the same as POST |
+| DELETE  | delete part of configurations of a hackathon | token and hackathon_name both in header, json list (property names(type: str) to be deleted) in query |
+
+##### Response Sample
+``` GET /api/admin/hackathon/config```
+```
+{
+    "pre_allocate_number" : 1,
+    "freedom_team" : false,
+    "login_provider" : 16,
+    "pre_allocate_enabled" : false,
+    "recycle_enabled" : false,
+    "max_enrollment" : 100,
+    "cloud_provide" : "2",
+    "recycle_minutes" : 0,
+    "auto_approve" : true
+}
+```
+
+``` POST /api/admin/hackathon/config```
+``` PUT /api/admin/hackathon/config```
+``` DELETE /api/admin/hackathon/config```
+```
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
 
 ### Create an organizer to a hackathon
 ``` POST /api/admin/hackathon/organizer```
