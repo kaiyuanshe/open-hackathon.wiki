@@ -15,7 +15,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [Add an admin to a hackathon](#add-an-admin-to-a-hackathon)
   * [Update an admin of a hackathon](#update-an-admin-of-a-hackathon)
   * [Delete an admin of a hackathon](#delete-an-admin-of-a-hackathon)
-  * [Get detail of a hackathon](#get-detail-of-a-hackathon)
+  * [/api/admin/hackathon](#admin-operation-on-hackathon)
   * [Create an organizer to a hackathon](#create-an-organizer-to-a-hackathon)
   * [Update an organizer of a hackathon](#update-an-organizer-of-a-hackathon)
   * [Delete an organizer of a hackathon](#delete-an-organizer-of-a-hackathon)
@@ -315,15 +315,19 @@ id|string|query|Yes|object_id of user_hackathon
 }
 ```
 
-### Get detail of a hackathon
+### Admin operation on hackathon
 
-``` GET /api/admin/hackathon```
+``` api url: /api/admin/hackathon```
 ##### Request
-Parameter|Type|Scope|Required|Description
----|---|---|---|---
-hackathon_name|string|header|Yes|hackathon_name
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get details of a hackathon  | hackathon_name in headers |
+| POST    | create a new hackathon  | token in headers, json data(hackathon information) in body |
+| PUT     | update details of a hackathon | token and hackathon_name both in headers, json data(hackathon information) in body |
 
 ##### Response Sample
+``` GET /api/admin/hackathon```
+``` POST /api/admin/hackathon```
 ```json
 {
     "awards": [], 
@@ -366,6 +370,14 @@ hackathon_name|string|header|Yes|hackathon_name
         "online": false, 
         "update_time": 1457944487732
     }
+}
+```
+
+``` PUT /api/admin/hackathon```
+```
+{
+    "code": 200, 
+    "message": ""
 }
 ```
 
