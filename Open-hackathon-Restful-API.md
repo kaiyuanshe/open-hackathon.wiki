@@ -25,8 +25,13 @@ Welcome to the Open Hackathon Platform Restful API!
   * [Update an award of a hackathon](#update-an-award-of-a-hackathon)
   * [Delete an award of a hackathon](#delete-an-award-of-a-hackathon)
   * [Get teams list of a hackathon](#get-teams-list-of-a-hackathon)
+  * [Add a host server for docker](#add-a-host-server-for-docker)
+  * [Update docker host server](#update-docker-host-server)
+  * [Query and check docker host server](#query-and-check-docker-host-server)
+  * [Delete docker host server](#delete-docker-host-server)
+  * [List all host servers](#list-all-host-servers)
 * [User API list](#user-api-list)
-  * [/api/user/_<int:id_>](#user-operation)
+  * [/api/user/:id](#user-operation)
   * [Query all users](#query-all-users)
   * [List all registered users of a hackathon](#list-all-registered-users-of-a-hackathon)
   * [Update a registered user of a hackathon](#update-a-registered-user-of-a-hackathon)
@@ -620,8 +625,172 @@ hackathon_name|string|header|Yes|hackathon_name
 ]
 ```
 
+### Add a host server for docker
+```POST /api/admin/hostserver```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+vm_name|string|body|Required|name of VM,should be consistent of the VM name on azure.
+public_ip|string|body|Required|public IP
+private_ip|string|body|Optional|private IP
+public_dns|string|body|Required|public dns name of VM. Should be consistent with azure cloud service
+container_max_count|int|body|Required|maximum count of docker container on this VM
+
+##### Response
+Parameter|Type|Description
+---|---|---
+id|string|unique id of the VM if created
+state|int|state of VM. 2-ready 3-unavailable
+
+##### Response Sample:
+```json
+{
+    "container_count": 0,
+    "container_max_count": 100,
+    "create_time": 1459428938530,
+    "disabled": true,
+    "hackathon": "56fcd5dbd769d56d724f1ae9",
+    "id": "56fd1e4ad769d50664e10ee8",
+    "is_auto": false,
+    "private_docker_api_port": 4243,
+    "private_ip": "127.0.0.1",
+    "public_dns": "localhost",
+    "public_docker_api_port": 4243,
+    "public_ip": "127.0.0.1",
+    "state": 2,
+    "update_time": 1459428938530,
+    "vm_name": "localhost"
+}
+```
+
+### Update docker host server
+```PUT /api/admin/hostserver```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|body|Required|the unique id of host server
+
+##### Response
+Parameter|Type|Description
+---|---|---
+id|string|unique id of the VM if created
+state|int|state of VM. 2-ready 3-unavailable
+
+##### Response Sample:
+```json
+{
+    "container_count": 0,
+    "container_max_count": 100,
+    "create_time": 1459428938530,
+    "disabled": true,
+    "hackathon": "56fcd5dbd769d56d724f1ae9",
+    "id": "56fd1e4ad769d50664e10ee8",
+    "is_auto": false,
+    "private_docker_api_port": 4243,
+    "private_ip": "127.0.0.1",
+    "public_dns": "localhost",
+    "public_docker_api_port": 4243,
+    "public_ip": "127.0.0.1",
+    "state": 2,
+    "update_time": 1459428938530,
+    "vm_name": "localhost"
+}
+```
+
+### Query and check docker host server
+```GET /api/admin/hostserver?id=:id```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|query|Required|id of the VM
+
+##### Response
+Parameter|Type|Description
+---|---|---
+id|string|unique id of the VM if created
+state|int|state of VM. 2-ready 3-unavailable
+
+##### Response Sample:
+```json
+{
+    "container_count": 0,
+    "container_max_count": 100,
+    "create_time": 1459428938530,
+    "disabled": true,
+    "hackathon": "56fcd5dbd769d56d724f1ae9",
+    "id": "56fd1e4ad769d50664e10ee8",
+    "is_auto": false,
+    "private_docker_api_port": 4243,
+    "private_ip": "127.0.0.1",
+    "public_dns": "localhost",
+    "public_docker_api_port": 4243,
+    "public_ip": "127.0.0.1",
+    "state": 2,
+    "update_time": 1459428938530,
+    "vm_name": "localhost"
+}
+```
+
+### Delete docker host server
+```DELETE /api/admin/hostserver?id=:id```
+
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+id|string|query|Required|unique id of the host server.
+
+### List all host servers
+```GET /api/admin/hostserver/list```
+
+##### Response Item
+Parameter|Type|Description
+---|---|---
+id|string|unique id of the VM if created
+state|int|state of VM. 2-ready 3-unavailable
+
+##### Response Sample:
+```json
+[{
+    "container_count": 1,
+    "container_max_count": 100,
+    "create_time": 1459491589853,
+    "disabled": false,
+    "hackathon": "56fcd5dbd769d56d724f1ae9",
+    "id": "56fe1306d769d5348ae8cc70",
+    "is_auto": false,
+    "private_docker_api_port": 4243,
+    "private_ip": "10.212.124.27",
+    "public_dns": "docker-host.chinacloudapp.cn",
+    "public_docker_api_port": 4243,
+    "public_ip": "42.159.235.43",
+    "state": 2,
+    "update_time": 1459491589853,
+    "vm_name": "docker-host"
+}, {
+    "container_count": 0,
+    "container_max_count": 100,
+    "create_time": 1459428938530,
+    "disabled": true,
+    "hackathon": "56fcd5dbd769d56d724f1ae9",
+    "id": "56fd1e4ad769d50664e10ee8",
+    "is_auto": false,
+    "private_docker_api_port": 4243,
+    "private_ip": "127.0.0.1",
+    "public_dns": "localhost",
+    "public_docker_api_port": 4243,
+    "public_ip": "127.0.0.1",
+    "state": 2,
+    "update_time": 1459428938530,
+    "vm_name": "localhost"
+}]
+```
+
 # User API list
 ### User Operation
+
 ``` api url : /api/user/<int:id> ```
 
 | Method        | Description          | Required  |
