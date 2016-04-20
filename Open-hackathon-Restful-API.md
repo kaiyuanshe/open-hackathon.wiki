@@ -241,8 +241,11 @@ subscription_id | string | body | yes |
 ##### Response Sample
 ```json
 {
-    "code": 200, 
-    "message": "update hackathon admin successfully"
+    "error": {
+        "message": "Subscription id is not valid, check whether subscription id is valid and upload the right cer file to azure",
+        "code": 400,
+        "friendly_message": "The browser (or proxy) sent a request that this server could not understand."
+    }
 }
 ```
 
