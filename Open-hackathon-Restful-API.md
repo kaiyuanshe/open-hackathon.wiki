@@ -10,6 +10,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/hackathon](#User-Operation-on-Hackathon)
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
+  * [/api/admin/hackathon/checksubid](#/api/admin/azure/checksubid)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
   * [List all admins of a hackathon](#list-all-admins-of-a-hackathon)
   * [Add an admin to a hackathon](#add-an-admin-to-a-hackathon)
