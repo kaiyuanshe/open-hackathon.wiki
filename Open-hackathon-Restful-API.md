@@ -231,7 +231,8 @@ Reponse:
 | POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
 | GET     | user update himself registration info | token and hackathon_name are both in headers|
 ### Check subscription id is valid or not
-``` POST /api/admin/azure/checksubid
+
+``` POST /api/admin/azure/checksubid```
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
 subscription_id | string | body | yes | 
