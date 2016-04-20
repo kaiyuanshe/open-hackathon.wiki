@@ -10,7 +10,7 @@ Welcome to the Open Hackathon Platform Restful API!
   * [/api/user/hackathon](#User-Operation-on-Hackathon)
   * [/api/user/hackathon/list](#/api/user/hackathon/list)
   * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
-  * [Check azure subscription id is valid](#Check-azure-subscription-id-is-valid)
+  * [Check](#Check)
   * [/api/hackathon/checkname](#/api/hackathon/checkname)
   * [List all admins of a hackathon](#list-all-admins-of-a-hackathon)
   * [Add an admin to a hackathon](#add-an-admin-to-a-hackathon)
@@ -230,7 +230,7 @@ Reponse:
 | GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name are both in headers |
 | POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
 | GET     | user update himself registration info | token and hackathon_name are both in headers|
-### Check azure subscription id is valid
+### Check
 
 ``` POST /api/admin/azure/checksubid```
 Parameter|Type|Scope|Required|Description
