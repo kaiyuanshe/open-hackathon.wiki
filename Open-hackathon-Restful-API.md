@@ -230,6 +230,7 @@ Reponse:
 | GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name are both in headers |
 | POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
 | GET     | user update himself registration info | token and hackathon_name are both in headers|
+
 ### Check
 
 ``` POST /api/admin/azure/checksubid```
