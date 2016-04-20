@@ -230,6 +230,18 @@ Reponse:
 | GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name are both in headers |
 | POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
 | GET     | user update himself registration info | token and hackathon_name are both in headers|
+### Check subscription id is valid or not
+``` POST /api/admin/azure/checksubid
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+subscription_id | string | body | yes | 
+##### Response Sample
+```json
+{
+    "code": 200, 
+    "message": "update hackathon admin successfully"
+}
+```
 
 ### List all admins of a hackathon
 
