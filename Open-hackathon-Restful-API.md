@@ -237,7 +237,7 @@ Reponse:
 
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
-subscription_id | string | body | yes | 
+subscription_id | string | body | yes | subscription id used to access azure
 ##### Response Sample
 ```json
 {
