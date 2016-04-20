@@ -234,6 +234,7 @@ Reponse:
 ### Check whether a subscription id is valid
 
 ``` POST /api/admin/azure/checksubid```
+
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
 subscription_id | string | body | yes | 
