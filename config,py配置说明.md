@@ -8,4 +8,5 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 6. `mongodb`：mongodb的配置信息，如需修改，请修改`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
 7. `login`
    1. dd 
+   2. ff
 ## client端配置config.py
