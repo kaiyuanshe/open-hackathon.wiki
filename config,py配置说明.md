@@ -22,5 +22,28 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
    1. `type`：`local`代表存储在本地，其它值代表存储在azure上面；
    2. `size_limit_kilo_bytes`：单次上传文件大小的最大值；
    3. `azure`：如果`type`类型选择`azure`，则需要配置
-       1.  等等
+       1. `account_name`：azure账户名；
+       2. `account_key`：key；
+       3. `image_container`：存储`image`的路径；
+       4. `template_container`：存储`template`的路径；
+       5. `certificates_container`：存储`certificate`的路径；
+       6. `blob_service_host_base`：云服务的基本路径，使用中国的azure服务无需修改，如使用其它地区的azure服务，请自行查询；
+12. `docker` docker可以在本地，azure和灵雀云上运行，创建容器，如果选择在灵雀云上运行，则修改一下参数
+   1. `alauda`
+      1. `token`：token；
+      2. `namespace`：命名空间；
+      3. `endpoint`：灵雀云服务器地址；
+      4. `region_name`：灵雀云服务器所在地区；
+13. `email`：配置email信息，open-hackathon提供向注册者发送邮件的服务
+   1. `host`：邮件服务器地址；
+   2. `port`：邮件服务器端口；
+   3. `username`：管理员用于发送邮件的邮箱地址；
+   4. `password`：管理员邮箱密码；
+14. `voice_verify`：用于语音认证
+   1. `enabled`：是否开启；
+   2. `provider`：
+   3. `rong_lian`：
+      1. `account_sid`：
+      2. `auth_token`：
+      3. `app_id`：
 ## client端配置config.py
