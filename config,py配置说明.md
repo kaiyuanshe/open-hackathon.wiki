@@ -7,6 +7,20 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 5. `app`下的`secret_key`：密码，用于加密secure session；
 6. `mongodb`：mongodb的配置信息，如需修改，请修改`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
 7. `login`
-   1. dd 
-   2. ff
+   1. `token_expiration_minutes`：代表用户使用token认证登录的最长有效时间；
+8. `azure`
+   1. `cert_base`：创建黑客松活动过程中，会使用创建者提供的订阅号来生成cer和pem文件，`cert_base`代表生成文件存放在服务器的位置，如果需要修改，请确保运行程序对修改后的路径具有读写权限；
+9. `guacamole`
+   1. `host`：guacamole服务器地址，本地为`localhost:8080`
+10. `scheduler`：定时任务存储在数据库中，这里配置用于存储定时任务的数据库信息，一般不需要修改；
+   1. `job_store`：定时任务存储时选用的数据库技术，默认为`mongodb`；
+   2. `database`：定时任务存储在哪个数据库里面，默认为`MONGODB_DB`；
+   3. `collection`：定时任务对应`database`中哪个`collection`，默认为`jobs`；
+   4. `host`：数据库服务器IP地址；
+   5. `port`：数据库服务器监听端口；
+11. `storage` 云存储技术相关配置
+   1. `type`：`local`代表存储在本地，其它值代表存储在azure上面；
+   2. `size_limit_kilo_bytes`：单次上传文件大小的最大值；
+   3. `azure`：如果`type`类型选择`azure`，则需要配置
+       1.  等等
 ## client端配置config.py
