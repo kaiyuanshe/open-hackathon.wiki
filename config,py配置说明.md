@@ -46,4 +46,19 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
       1. `account_sid`：
       2. `auth_token`：
       3. `app_id`：
+      4. `server_ip`：
+      5. `server_port`：
+      6. `soft_version`：
+      7. `play_times`：
+      8. `display_number`：
+      9. `response_url`：
+      10. `language`
+15. `sms`： 短信服务，open-hackthon提供向报名者发送短信的服务
+   1. `enabled`：是否开启
+   2. `provider`：
+   3： `china_telecom`：服务商为中国电信
+      1. `url`
+      2. `app_id`
+      3. `app_secret`
+      4. `url_access_token`
 ## client端配置config.py
