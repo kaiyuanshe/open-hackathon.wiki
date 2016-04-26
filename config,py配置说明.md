@@ -7,5 +7,6 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 5. `app`下的`secret_key`：密码，用于加密secure session；
 6. `mongodb`：mongodb的配置信息，如需修改，请修改`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
 7. `login`
-1. 
+*****ddd
+
 ## client端配置config.py
