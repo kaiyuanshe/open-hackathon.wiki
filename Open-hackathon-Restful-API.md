@@ -31,6 +31,8 @@ Welcome to the Open Hackathon Platform Restful API!
   * [Query and check docker host server](#query-and-check-docker-host-server)
   * [Delete docker host server](#delete-docker-host-server)
   * [List all host servers](#list-all-host-servers)
+  * [List notices](#list-all-notices)
+  * [/api/admin/hackathon/notice](#admin-operation-on-hackathon-notice)
 * [User API list](#user-api-list)
   * [/api/user/:id](#user-operation)
   * [Query all users](#query-all-users)
@@ -807,6 +809,95 @@ state|int|state of VM. 2-ready 3-unavailable
 }]
 ```
 
+### List All Notices
+
+```GET /api/hackathon/notice/list```
+##### Request
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|query|No|return notices that only belongs to specified hackathon if this field exists, default unfiltered
+filter_by_user|enum(unread, all)|query|No|return notices that only belongs to the login user(**unread** only lists unread notice, **all** lists all) if this field exists, default unfiltered
+category|int[,int...]|query|No|return notices that belongs to specified categories, default unfiltered
+event|int[,int...]|query|No|return notices that belongs to specified events, default unfiltered
+order_by|enum(time, event, category)|query|No|return notices ordered by time or event or category, default by time
+page|int|query|No|the number of pages, default 1
+per_page|int|query|No|number of items shown in each page, default 1000
+
+##### Response Sample
+```json
+{
+    "items": [
+        {
+            "category": 0, 
+            "is_read": false, 
+            "update_time": 1460654431084, 
+            "id": "5716e275a78016443b647988", 
+            "content": "\u60a8\u6709\u672a\u5b8c\u6210\u7684\u4efb\u52a1\uff0c\u8bf7\u63d0\u4ea4\u5f00\u53d1\u8bf4\u660e\u4e66", 
+            "create_time": 1460654431084, 
+            "link": "/site/azure-open-hackathon/team", 
+            "hackathon": "570e210ca78016f268b0f66d", 
+            "receiver": "5705f87ea78016769c67dd49", 
+            "event": 6
+        }
+    ], 
+    "total": 1, 
+    "page": 1, 
+    "per_page": 1000
+}
+```
+
+### Admin Operation On Hackathon Notice
+
+####Request
+
+token and hackathon_name are both required in header
+
+``` GET/PUT/DELETE ```
+
+| Method        | Description          | Required  | Optional  parameters 
+| ------------- |-------------| -----|-----
+| GET     | get the notice detail of given id | id | None 
+| PUT     | update the notice detail of given id  | id | **content**(notice content), **link**(notice link), **category**(notice category) 
+| DELETE  | delete the notice of given id | id | None 
+
+``` POST ```
+
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+hackathon_name|string|header|No|the hackathon name that the new notice belongs to, default not belong to any hackathon
+content|string|query|Yes|the content of the new notice, default "", for some events default content can generate.
+category|int|query|No|the category that the new notice belongs to, default category 0
+event|int|query|No|the event that the new notice belongs to, default event 0
+link|string|query|No|the link url of the new notice, default ""
+
+####Response
+``` GET /api/admin/hackathon/notice```
+``` POST /api/admin/hackathon/notice```
+``` PUT /api/admin/hackathon/notice```
+```json
+ {
+    "category": 0, 
+    "is_read": false, 
+    "update_time": 1460654431084, 
+    "id": "5716e275a78016443b647988", 
+    "content": "\u60a8\u6709\u672a\u5b8c\u6210\u7684\u4efb\u52a1\uff0c\u8bf7\u63d0\u4ea4\u5f00\u53d1\u8bf4\u660e\u4e66", 
+    "create_time": 1460654431084, 
+    "link": "/site/azure-open-hackathon/team", 
+    "hackathon": "570e210ca78016f268b0f66d", 
+    "receiver": "5705f87ea78016769c67dd49", 
+    "event": 6
+}
+```
+
+
+``` DELETE /api/admin/hackathon/notice```
+```json
+{
+    "code": 200, 
+    "message": ""
+}
+```
+
 # User API list
 ### User Operation
 
@@ -814,7 +905,9 @@ state|int|state of VM. 2-ready 3-unavailable
 
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
-| GET     | get the detail user info | id in args |
+| GET     | get the detail user info | None |
+
+
 Response
 ```json
 {
