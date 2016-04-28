@@ -1,17 +1,18 @@
 open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon-server和open-hackathon-client。使用时应先将相应的config_sample.py在其目录下复制并改名为config.py。
 ## server端config.py配置说明
-1. `MONGODB_HOST, MONGODB_PORT, MONGODB_DB` 用于配置mongodb服务器运行时的参数；
-2. `HACKATHON_SERVER_ENDPOINT`：配置open-hackathon-server运行在哪一台服务器上，本地运行可以配置为`HACKATHON_SERVER_ENDPOINT = "localhost:15000"`；
-3. `environment`: 配置运行使用的云资源，`local`表示使用本地，其它值表示使用azure资源；
-4. `endpoint` 值为`HACKATHON_SERVER_ENDPOINT`，如需修改，可以修改`HACKATHON_SERVER_ENDPOINT`；
-5. `app`下的`secret_key`：密码，用于加密secure session；
-6. `mongodb`：mongodb的配置信息，如需修改，请修改`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
+1. `MONGODB_HOST, MONGODB_PORT, MONGODB_DB` 用于配置mongodb数据库服务器的地址、端口号及open-hackathon使用的数据库名称；
+2. `HACKATHON_SERVER_ENDPOINT`：open-hackathon-server运行服务器的IP地址+监听的端口号，本地开发可以配置为`HACKATHON_SERVER_ENDPOINT = "localhost:15000"`，实际部署时应为服务器的公网IP＋监听的端口号；
+3. `environment`: 为参赛者分配虚拟机时使用的云资源，`local`表示使用本地，一般为开发者使用，其它值表示使用azure资源；
+4. `endpoint`： 参考`HACKATHON_SERVER_ENDPOINT`；
+5. `app`
+   1. `secret_key`：用于加密secure session，可以为任意字符串；
+6. `mongodb`：mongodb的配置信息，参考`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
 7. `login`
    1. `token_expiration_minutes`：代表用户使用token认证登录的最长有效时间；
 8. `azure`
-   1. `cert_base`：创建黑客松活动过程中，会使用创建者提供的订阅号来生成cer和pem文件，`cert_base`代表生成文件存放在服务器的位置，如果需要修改，请确保运行程序对修改后的路径具有读写权限；
+   1. `cert_base`：创建黑客松活动过程中，会使用创建者提供的订阅号来生成cer和pem文件，`cert_base`代表生成文件存放在服务器的位置，一般不需要修改；如果需要修改，请确保运行程序对修改后的路径具有读写权限；
 9. `guacamole`
-   1. `host`：guacamole服务器地址，本地为`localhost:8080`
+   1. `host`：guacamole的监听地址，为IP地址+“:”+监听端口号；由于guacamole client作为tomcat的插件运行，所以端口号为tomcat默认监听的端口号8080，一般不需要修改。如果需要修改，请先修改tomcat监听的端口号，若guacamole部署在本地为`localhost:8080`；
 10. `scheduler`：定时任务存储在数据库中，这里配置用于存储定时任务的数据库信息，一般不需要修改；
    1. `job_store`：定时任务存储时选用的数据库技术，默认为`mongodb`；
    2. `database`：定时任务存储在哪个数据库里面，默认为`MONGODB_DB`；
@@ -34,7 +35,7 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
       2. `namespace`：命名空间；
       3. `endpoint`：灵雀云服务器地址；
       4. `region_name`：灵雀云服务器所在地区；
-13. `email`：配置email信息，open-hackathon提供向注册者发送邮件的服务
+13. `email`：配置email信息，open-hackathon提供管理员向注册者发送邮件的服务
    1. `host`：邮件服务器地址；
    2. `port`：邮件服务器端口；
    3. `username`：管理员用于发送邮件的邮箱地址；
