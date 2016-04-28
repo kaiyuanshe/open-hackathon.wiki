@@ -66,5 +66,6 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 ## client端配置config.py
 1. `HOSTNAME`：外部访问open-hackathon的地址，值为open-hackathon-client部署在的服务器对应的域名，如`HOSTNAME = "http://hacking.kaiyuanshe.cn"`；
 2. `HACKATHON_API_ENDPOINT`：open-hackathon-client调用open-hackathon-server的服务，值应为server端配置文件config.py中的`HACKATHON_SERVER_ENDPOINT`；
-3. `GITHUB_CLIENT_ID`和`GITHUB_CLIENT_SECRET`：Github OAuth登录，用于配置Github账户登录open-hackathon，参考[github文档](https://developer.github.com/v3/oauth/)
-4. `QQ_CLIENT_ID`、`QQ_CLIENT_SECRET`、`QQ_META_CONTENT`：QQ OAuth登录，用于配置QQ账户登录open-hackathon，参考[qq文档](http://wiki.connect.qq.com/%E4%BD%BF%E7%94%A8authorization_code%E8%8E%B7%E5%8F%96access_token)
+3. `GITHUB_CLIENT_ID`和`GITHUB_CLIENT_SECRET`：Github OAuth登录，用于配置Github账户登录open-hackathon，参考[github文档](https://developer.github.com/v3/oauth/)；
+4. `QQ_CLIENT_ID`、`QQ_CLIENT_SECRET`、`QQ_META_CONTENT`、`QQ_OAUTH_STATE`：QQ OAuth登录，用于配置QQ账户登录open-hackathon，参考[qq文档](http://wiki.connect.qq.com/%E4%BD%BF%E7%94%A8authorization_code%E8%8E%B7%E5%8F%96access_token)；
+5. `WECHAT_APP_ID`、`WECHAT_SECRET`、`WECHAT_OAUTH_STATE`：微信 OAuth登录，用于配置微信账户登录open-hackathon，参考[微信文档](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html)；
