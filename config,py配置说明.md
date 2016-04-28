@@ -64,3 +64,4 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
       4. `url_access_token`
 
 ## client端配置config.py
+1. `HOSTNAME`：外部访问open-hackathon的地址，值为open-hackathon-client部署在的服务器对应的域名，如`HOSTNAME = "http://hacking.kaiyuanshe.cn"`；
