@@ -28,7 +28,7 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
        3. `image_container`：设置云上或本地存储`image`的路径；
        4. `template_container`：设置云上或本地存储`template`的路径；
        5. `certificates_container`：设置云上或本地存储`certificate`的路径；
-       6. `blob_service_host_base`：云服务的基本路径，使用中国的azure服务无需修改，如使用其它地区的azure服务，请自行查询；
+       6. `blob_service_host_base`：云服务的基本路径，使用中国的azure服务无需修改，如使用其它地区的azure服务，可以查询所在地区azure提供商的官方介绍；
 12. `docker` docker可以在本地（本地开发使用），azure和灵雀云上运行，创建容器。如果选择前面两者，则不需要修改设置该项配置，在灵雀云上运行，可以参考灵雀云官方介绍修改以下参数
    1. `alauda`
       1. `token`：token；
