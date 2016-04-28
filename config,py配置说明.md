@@ -69,4 +69,13 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 3. `GITHUB_CLIENT_ID`和`GITHUB_CLIENT_SECRET`：Github OAuth登录，用于配置Github账户登录open-hackathon，参考[github文档](https://developer.github.com/v3/oauth/)；
 4. `QQ_CLIENT_ID`、`QQ_CLIENT_SECRET`、`QQ_META_CONTENT`、`QQ_OAUTH_STATE`：QQ OAuth登录，用于配置QQ账户登录open-hackathon，参考[qq文档](http://wiki.connect.qq.com/%E4%BD%BF%E7%94%A8authorization_code%E8%8E%B7%E5%8F%96access_token)；
 5. `WECHAT_APP_ID`、`WECHAT_SECRET`、`WECHAT_OAUTH_STATE`：微信 OAuth登录，用于配置微信账户登录open-hackathon，参考[微信文档](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html)；
-6. `GITCAFE_CLIENT_ID`、`GITCAFE_CLIENT_SECRET`：gitcafe OAuth登录，用于配置微信账户登录open-hackathon，参考[gitcafe文档](http://mp.weixin.qq.com/wiki/17/c0f37d5704f0b64713d5d2c37b468d75.html)；
+6. `GITCAFE_CLIENT_ID`、`GITCAFE_CLIENT_SECRET`：gitcafe OAuth登录，用于gitcafe账户登录open-hackathon；
+7. `WEIBO_CLIENT_ID`、`WEIBO_CLIENT_SECRET`、`WEIBO_META_CONTENT`：微博OAuth登录，用于配置微博账户登录open-hackathon，参考[微博文档](http://open.weibo.com/wiki/Oauth2/authorize)；
+8. `LIVE_CLIENT_ID`、`LIVE_CLIENT_SECRET`：微软Live OAuth登录，用于微软 Live账户登录open-hackathon，参考[微软Live文档](https://msdn.microsoft.com/en-us/library/hh243647.aspx)；
+9. `ALAUDA_CLIENT_ID`、`ALAUDA_CLIENT_SECRET`：灵雀云 OAuth登录，用于灵雀云账户登录open-hackathon，参考官方文档；
+10. `environment`：参考server端配置中的`environment`；
+11. `app`
+   1. `secret_key`：参考server配置；
+12. `login`：OAuth登录认证配置
+   1. `github`、`qq`、`wechat`、`gitcafe`、`weibo`、`live`、`alauda`：各种OAuth登录配置，具体参数可以参考第3~8条及对应官方文档说明；
+   2. `provider_enabled`：选择使用的登录方式，如选择github和微信，则设置为`"provider_enabled": ["github", "wechat"]`；
