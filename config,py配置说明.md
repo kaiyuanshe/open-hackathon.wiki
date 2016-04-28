@@ -77,5 +77,12 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 11. `app`
    1. `secret_key`：参考server配置；
 12. `login`：OAuth登录认证配置
-   1. `github`、`qq`、`wechat`、`gitcafe`、`weibo`、`live`、`alauda`：各种OAuth登录配置，具体参数可以参考第3~8条及对应官方文档说明；
+   1. `github`、`qq`、`wechat`、`gitcafe`、`weibo`、`live`、`alauda`：各种OAuth登录配置，具体参数可以参考第3~8条及对应官方文档说明，一般不需要修改；
    2. `provider_enabled`：选择使用的登录方式，如选择github和微信，则设置为`"provider_enabled": ["github", "wechat"]`；
+   3. `token_expiration_seconds`：OAuth认证的有效时间；
+13. `hackathon-api`
+   1. `endpoint`：参考`HACKATHON_API_ENDPOINT`；
+14. `javascript`
+   1. `github`、`qq`、`wechat`、`gitcafe`、`weibo`、`live`、`alauda`：OAuth登录时，重定向到相应的认证提供中心的链接，一般不需要修改；
+   2. `hackathon`：参考`HACKATHON_API_ENDPOINT`；
+   3. `apiconfig`：配置open-hackathon-server提供的restful api集合；在开发过程中，如果后台增加了新的restful，需要在这里相应增加；
