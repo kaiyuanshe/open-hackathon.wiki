@@ -65,3 +65,5 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 
 ## client端配置config.py
 1. `HOSTNAME`：外部访问open-hackathon的地址，值为open-hackathon-client部署在的服务器对应的域名，如`HOSTNAME = "http://hacking.kaiyuanshe.cn"`；
+2. `HACKATHON_API_ENDPOINT`：open-hackathon-client调用open-hackathon-server的服务，值应为server端配置文件config.py中的`HACKATHON_SERVER_ENDPOINT`；
+3. `GITHUB_CLIENT_ID`和`GITHUB_CLIENT_SECRET`：Github OAuth登录，用于配置Github账户登录open-hackathon，参考![github](https://developer.github.com/v3/oauth/)
