@@ -2,7 +2,7 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
 ## server端config.py配置说明
 1. `MONGODB_HOST, MONGODB_PORT, MONGODB_DB`： mongodb数据库服务器的IP地址、端口号及open-hackathon使用的数据库名称，mongodb部署在本地时，可以设置`MONGODB_HOST = localhost`，否则应为其公网IP；
 2. `HACKATHON_SERVER_ENDPOINT`：open-hackathon-server运行服务器的IP地址+监听的端口号，本地开发可以配置为`HACKATHON_SERVER_ENDPOINT = "localhost:15000"`，实际部署时应为服务器的公网IP＋“:”+监听的端口号；
-3. `environment`: 为参赛者分配虚拟机时使用的云资源，`local`表示使用本地，一般为开发者使用，其它值表示使用azure资源；
+3. `environment`: 为参赛者分配虚拟机时使用的云资源，`local`表示使用本地（一般为开发者使用），其它值表示使用azure资源；
 4. `endpoint`： 参考`HACKATHON_SERVER_ENDPOINT`；
 5. `app`
    1. `secret_key`：用于加密secure session，可以为任意字符串；
