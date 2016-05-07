@@ -1,11 +1,11 @@
 open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon-server和open-hackathon-client。使用时应先将相应的config_sample.py在其目录下复制并改名为config.py。
 ## server端config.py配置说明
-1. `MONGODB_HOST, MONGODB_PORT, MONGODB_DB`： mongodb数据库服务器的IP地址、端口号及open-hackathon使用的数据库名称，mongodb部署在本地时，可以设置`MONGODB_HOST = localhost`，否则应为其公网IP；
+1. `MONGODB_HOST, MONGODB_PORT, MONGODB_DB`： mongodb数据库服务器的IP地址、端口号及open-hackathon使用的数据库名称，mongodb部署在本地时，可以设置`MONGODB_HOST = localhost`，否则应为数据库服务器所在IP；
 2. `HACKATHON_SERVER_ENDPOINT`：open-hackathon-server运行服务器的IP地址+监听的端口号，本地开发可以配置为`HACKATHON_SERVER_ENDPOINT = "localhost:15000"`，实际部署时应为服务器的公网IP＋“:”+监听的端口号；
-3. `environment`: 为参赛者分配虚拟机时使用的云资源，`local`表示使用本地（一般为开发者使用），其它值表示使用azure资源；
+3. `environment`: 为参赛者分配虚拟机时使用的云资源，`local`表示使用本地（一般为开发者使用），非开发环境请修改为其它值，比如"production"；
 4. `endpoint`： 参考`HACKATHON_SERVER_ENDPOINT`；
 5. `app`
-   1. `secret_key`：用于加密secure session，可以为任意字符串；
+   1. `secret_key`：用于加密secure session，可以为任意字符串,但必须与open hackathon client端保持一致。, 为安全考虑，应该长度不低于20位且包含数字，字母及特殊字符；
 6. `mongodb`：mongodb的配置信息，参考`MONGODB_HOST, MONGODB_PORT, MONGODB_DB`；
 7. `login`
    1. `token_expiration_minutes`：代表用户使用token认证登录的最长有效时间；
@@ -19,8 +19,8 @@ open-hackathon共两个config_sample.py文件，分别用来配置open-hackathon
    3. `collection`：定时任务对应`database`中哪个`collection`，默认为`jobs`；
    4. `host`：数据库服务器IP地址；
    5. `port`：数据库服务器监听端口；
-11. `storage` 云存储技术相关配置
-   1. `type`：`local`代表存储在本地，其它值代表存储在azure上面；
+11. `storage` 云存储技术相关配置,将会保存模板文件，azure证书，用户上传的文件等。
+   1. `type`：`local`代表存储在本地，`azure`代表存储在azure上面；
    2. `size_limit_kilo_bytes`：单次上传文件大小的最大值；
    3. `azure`：如果`type`类型选择`azure`，则需要配置
        1. `account_name`：azure账户名；
