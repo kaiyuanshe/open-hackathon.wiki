@@ -1,5 +1,3 @@
-# 在华为云使用 Kubeadm 搭建单 Master 集群
-
 在优麒麟的黑客松活动中，使用了华为云的 ECS 作为实验环境载体。在前期测试中，华为云自己提供的 1.9 版本的 Kubernetes 服务，不知道是因为版本过低还是 Api Server 参数配置的缘故，无法使 Pod 内获得完全的 root 权限，导致优麒麟的镜像无法正常启动，因此采取了自建 Kube 集群的方式。
 
 目前自建的是 1.13.2 版本的单 Master 集群，采用的工具是 Kubeadm，流程也可以参考官方文档：https://kubernetes.io/docs/setup/independent/create-cluster-kubeadm/
