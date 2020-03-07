@@ -4,14 +4,14 @@ Welcome to the Open Hackathon Platform Restful API!
 <!-- toc -->
 * [调用说明](#instructions)
 * [Hackathon APIs](#hackathon-apis)
-  * [/api/hackathon](#hackathon-operation)
-  * [/api/hackathon/list](#get-hackathon-list)
-  * [/api/hackathon/stat](#get-hackathon-statics-user-info)
-  * [/api/user/hackathon](#User-Operation-on-Hackathon)
-  * [/api/user/hackathon/list](#/api/user/hackathon/list)
-  * [/api/admin/hackathon/list](#/api/admin/hackathon/list)
+  * Manage Hackathon: [/api/hackathon](#hackathon-operation)
+  * List Hackathon: [/api/hackathon/list](#get-hackathon-list)
+  * Query Hackathon statistics: [/api/hackathon/stat](#get-hackathon-statics-user-info)
+  * User Registeration info on a Hackathon: [/api/user/hackathon](#User-Operation-on-Hackathon)
+  * List registered hackathons of a user: [/api/user/hackathon/list](#User-Hackathon-List)
+  * List hackathons with admin access: [/api/admin/hackathon/list](#/api/admin/hackathon/list)
   * [Check whether a subscription id is valid](#check-whether-a-subscription-id-is-valid)
-  * [/api/hackathon/checkname](#/api/hackathon/checkname)
+  * Check name availability: [/api/hackathon/checkname](#/api/hackathon/checkname)
   * [List all admins of a hackathon](#list-all-admins-of-a-hackathon)
   * [Add an admin to a hackathon](#add-an-admin-to-a-hackathon)
   * [Update an admin of a hackathon](#update-an-admin-of-a-hackathon)
@@ -231,8 +231,13 @@ Reponse:
 | Method        | Description          | Required  |
 | ------------- |:-------------:| -----:|
 | GET     | get details after user login, contains registration experiment and hackathon info  | token and hackathon_name are both in headers |
-| POST    | user registe to a hackathon  | token and hackathon_name are both in headers|
-| GET     | user update himself registration info | token and hackathon_name are both in headers|
+| POST    | user registers to a hackathon  | token and hackathon_name are both in headers|
+
+### User Hackathon List
+``` api url: /api/user/hackathon/list ```
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| GET     | get details after user login, contains a list of registration experiment and hackathon info  | token required in headers |
 
 ### Check whether a subscription id is valid
 
