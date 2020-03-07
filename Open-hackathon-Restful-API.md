@@ -3,7 +3,7 @@ Welcome to the Open Hackathon Platform Restful API!
 
 <!-- toc -->
 * [调用说明](#instructions)
-* [Hackathon API list](#hackathon-api-list)
+* [Hackathon APIs](#hackathon-apis)
   * [/api/hackathon](#hackathon-operation)
   * [/api/hackathon/list](#get-hackathon-list)
   * [/api/hackathon/stat](#get-hackathon-statics-user-info)
@@ -33,22 +33,23 @@ Welcome to the Open Hackathon Platform Restful API!
   * [List all host servers](#list-all-host-servers)
   * [List notices](#list-all-notices)
   * [/api/admin/hackathon/notice](#admin-operation-on-hackathon-notice)
-* [User API list](#user-api-list)
+* [User APIs](#user-apis)
+  * Login/Logout: [/api/user/login](#loginlogout)
   * [/api/user/:id](#user-operation)
   * [Query all users](#query-all-users)
   * [List all registered users of a hackathon](#list-all-registered-users-of-a-hackathon)
   * [Update a registered user of a hackathon](#update-a-registered-user-of-a-hackathon)
   * [Delete an registered user from a hackathon](#delete-an-registered-user-from-a-hackathon)
-* [Experiment API list](#Experiment-API-list)
+* [Experiment APIs](#Experiment-APIs)
   * [Query experiment by id](#query-experiment-by-id) 
   * [/api/user/experiment](#/api/user/experiment)
   * [/api/user/experiment/list](#/api/user/experiment/list)
   * [/api/default/preallocate](#/api/default/preallocate)
   * [/api/default/recycle](#/api/default/recycle)
-* [Template API](#template-api)
+* [Template APIs](#template-apis)
   * [Query template by id](#query-template-by-id)
   * [Search Template](#search-template)
-* [Other API](#other-api)
+* [Other APIs](#other-apis)
   * [Health Check](#health-check)
   * [Query Server Time](#query-server-time)
 * [Seek for Help](#seek-for-help) 
@@ -74,7 +75,7 @@ Open Hackathon API均为RESTFul API, 输入(post/put)和输出均为json格式�
 ```
 * 接口持续更新中，文档可能失去同步，请以实际返回为准，有问题可以查看[源代码](https://github.com/msopentechcn/open-hackathon)或者[寻求帮助](#seek-for-help).
 
-# Hackathon API list
+# Hackathon APIs
 ### Hackathon operation
 ``` api url : /api/hackathon ```
 
@@ -898,7 +899,94 @@ link|string|query|No|the link url of the new notice, default ""
 }
 ```
 
-# User API list
+# User APIs
+
+### Login/Logout
+
+``` api url : /api/user/login ```
+
+| Method        | Description          | Required  |
+| ------------- |:-------------:| -----:|
+| POST     | Login | `username` and `password` in body for local user in DB. `code` and `provider` in body for oauth |
+| DELETE | Logout | `token` in Header |
+
+##### Request
+
+Parameter|Type|Scope|Required|Description
+---|---|---|---|---
+username|string|body|`Yes` for `db`, `No` for OAuth|user name, required for local user
+password|string|body|`Yes` for `db`, `No` for OAuth|password, required for local user
+code|string|body|`Yes` for OAuth, `No` for `db`|authorization code for OAuth login, required for OAuth login
+provider|string|body|Yes|Login provider. Accepted values(lowercase only): `db`, `github`, `qq`, `wechat`, `live`, `weibo`. Values except `db` are considers as OAuth.
+
+##### Request example for OAuth
+```
+{
+    "provider": "github"
+    "code": "b4bea6dcccc63ff8754a"
+}
+```
+
+##### Request example for DB user
+```
+{
+    "provider": "db",
+    "username: "zhangsan",
+    "password": "<encrypted password>"
+}
+```
+
+##### Response example
+```
+{
+    "token": {
+        "update_time": 1583586893749,
+        "issue_date": 1583586916932,
+        "token": "a11d446e-6095-11fb-0adf-fa163e15344c",
+        "create_time": 1583586893749,
+        "expire_date": 1583590516932,
+        "id": "5e639asdf92hjf4729b31234",
+        "user": "aaaafe7b99333d771e123456"
+    },
+    "user": {
+        "profile": {
+            "user_id": "aaaafe7b99333d771e123456",
+            "career_type": "计算机/互联网/通信",
+            "gender": -1,
+            "age": 20,
+            "real_name": "张三",
+            "phone": "13012345678",
+            "address": "China Shanghai"
+        },
+        "openid": "1234567",
+        "update_time": 1552744025606,
+        "is_super": false,
+        "last_login_time": 1583586541949,
+        "login_times": 10,
+        "access_token": "c352bd12345ee1j999ffabc33b7dba83j82al0ab",
+        "online": true,
+        "avatar_url": "https://avatars3.githubusercontent.com/u/1234567?v=4",
+        "id": "5e639asdf92hjf4729b31234",
+        "create_time": 1552744025606,
+        "provider": "github",
+        "nickname": "Zhang San",
+        "emails": [
+            {
+                "verified": true,
+                "email": "zhangsan@example.com",
+                "primary_email": true
+            },
+            {
+                "verified": true,
+                "email": "zhangsan@example2.com",
+                "primary_email": false
+            }
+        ],
+        "name": "zhangsan"
+    }
+}
+```
+
 ### User Operation
 
 ``` api url : /api/user/<int:id> ```
@@ -908,7 +996,7 @@ link|string|query|No|the link url of the new notice, default ""
 | GET     | get the detail user info | None |
 
 
-Response
+##### Response
 ```json
 {
     "avatar_url": null, 
@@ -1055,7 +1143,7 @@ id|string|query|Yes|object_id of user_hackathon
 }
 ```
 
-# Experiment API
+# Experiment APIs
 
 ### Query experiment by id
 
@@ -1100,7 +1188,7 @@ remote_servers|list|list of remote servers for guacamole
 }
 ```
 
-# Template API
+# Template APIs
 
 ### Query template by id
 
@@ -1184,7 +1272,7 @@ url|string|public url for downloading
 ]
 ```
 
-# Other API
+# Other APIs
 
 ### Health Check
 
