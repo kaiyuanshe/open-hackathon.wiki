@@ -854,7 +854,7 @@ per_page|int|query|No|number of items shown in each page, default 1000
 
 ### Admin Operation On Hackathon Notice
 
-####Request
+#### Request
 
 token and hackathon_name are both required in header
 
@@ -876,7 +876,7 @@ category|int|query|No|the category that the new notice belongs to, default categ
 event|int|query|No|the event that the new notice belongs to, default event 0
 link|string|query|No|the link url of the new notice, default ""
 
-####Response
+#### Response
 ``` GET /api/admin/hackathon/notice```
 ``` POST /api/admin/hackathon/notice```
 ``` PUT /api/admin/hackathon/notice```
