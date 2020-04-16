@@ -259,7 +259,7 @@ subscription_id | string | body | yes | subscription id used to access azure
 
 ### List all admins of a hackathon
 
-``` GET /api/admin/hackathon/adminstrator/list```
+``` GET /api/admin/hackathon/administrator/list```
 
 ##### Request
 Parameter|Type|Scope|Required|Description
@@ -298,7 +298,7 @@ hackathon_name|string|header|Yes|hackathon_name
 
 ### Add an admin to a hackathon
 
-``` POST /api/admin/hackathon/adminstrator```
+``` POST /api/admin/hackathon/administrator```
 ##### Request
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
@@ -316,7 +316,7 @@ remark|string|body|Yes|remark
 
 ### Update an admin of a hackathon
 
-``` PUT /api/admin/hackathon/adminstrator```
+``` PUT /api/admin/hackathon/administrator```
 ##### Request
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
@@ -334,7 +334,7 @@ remark|string|body|No|remark
 
 ### Delete an admin of a hackathon
 
-``` DELETE /api/admin/hackathon/adminstrator```
+``` DELETE /api/admin/hackathon/administrator```
 ##### Request
 Parameter|Type|Scope|Required|Description
 ---|---|---|---|---
